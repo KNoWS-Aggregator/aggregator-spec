@@ -136,7 +136,7 @@ with this property because they remain `fno:Function` resources.
 **domain:** [aggr:TransformationCatalog](https://w3id.org/aggregator#TransformationCatalog)<br>
 **range:** [fno:Function](https://w3id.org/function/spec/#Function)
 
-### aggr:hasAppliedTransformation ### {#aggr-has-applied-function-property}
+### aggr:hasAppliedTransformation ### {#hasAppliedTransformation}
 Links an `aggr:TransformationCatalog` to a reusable `fno:AppliedFunction` template it advertises.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
@@ -208,11 +208,29 @@ Links a `dcat:Dataset` exposed by an `aggr:Service` to the `fno:Output` it repre
 **domain:** [dcat:Dataset](https://www.w3.org/TR/vocab-dcat-3/#Class:Dataset)<br>
 **range:** [fno:Output](https://w3id.org/function/spec/#Output)
 
-### aggr:fromService ### {#fromService}
-Links a service output distribution to the `aggr:Service` that exposes it.
+### aggr:fromAggregator ### {#fromAggregator}
+References the base URL of the `aggr:Aggregator` an Aggregator Instance (or Aggregator Service) resource belongs to.
+Used as an HTTP `Link` header relation ([[!Web-Linking]]) to discover the enclosing Aggregator Instance.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [dcat:Distribution](https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution)<br>
+**domain:** [rdfs:Resource](https://www.w3.org/TR/rdf-schema/#ch_resource)<br>
+**range:** [aggr:Aggregator](https://w3id.org/aggregator#Aggregator)
+
+### aggr:fromServer ### {#fromServer}
+References the base URL of the `aggr:AggregatorServer` an Aggregator Server, Aggregator Instance, or Aggregator Service
+resource belongs to. Used as an HTTP `Link` header relation ([[!Web-Linking]]) to discover the enclosing Aggregator Server.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [rdfs:Resource](https://www.w3.org/TR/rdf-schema/#ch_resource)<br>
+**range:** [aggr:AggregatorServer](https://w3id.org/aggregator#AggregatorServer)
+
+### aggr:fromService ### {#fromService}
+References the base URL of the `aggr:Service` an Aggregator Service resource belongs to.
+Used as an HTTP `Link` header relation ([[!Web-Linking]]) to discover the enclosing Aggregator Service.
+It **MAY** also be used to link a service output `dcat:Distribution` to the `aggr:Service` that exposes it.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [rdfs:Resource](https://www.w3.org/TR/rdf-schema/#ch_resource)<br>
 **range:** [aggr:Service](https://w3id.org/aggregator#Service)
 
 ### aggr:provenanceLog ### {#provenanceLog}

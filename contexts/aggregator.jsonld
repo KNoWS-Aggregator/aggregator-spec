@@ -39,6 +39,8 @@
     "applies": { "@id": "aggr:applies", "@type": "@id" },
     "implements": { "@id": "aggr:implements", "@type": "@id" },
     "forOutput": { "@id": "aggr:forOutput", "@type": "@id" },
+    "fromAggregator": { "@id": "aggr:fromAggregator", "@type": "@id" },
+    "fromServer": { "@id": "aggr:fromServer", "@type": "@id" },
     "fromService": { "@id": "aggr:fromService", "@type": "@id" },
     "provenanceLog": { "@id": "aggr:provenanceLog", "@type": "@id" },
     "transformationCatalog": { "@id": "aggr:transformationCatalog", "@type": "@id" },

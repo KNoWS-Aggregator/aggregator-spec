@@ -5,6 +5,10 @@ Level: none
 Status: LD
 Editor: Maarten Vandenbrande, Ghent University - imec http://idlab.ugent.be/, maarten.vandenbrande@ugent.be
 Editor: Pol Nachtergaele, Ghent University - imec http://idlab.ugent.be/, pol.nachtergaele@ugent.be
+Editor: Els de Vleeschauwer, Ghent University - imec http://idlab.ugent.be/, els.devleeschauwer@ugent.be
+Editor: Ben De Meester, Ghent University - imec http://idlab.ugent.be/, ben.demeester@ugent.be
+Editor: Pieter Bonte, KU Leuven Campus Kulak, pieter.bonte@kuleuven.be
+Editor: Femke Ongenae, Ghent University - imec http://idlab.ugent.be/, femke.ongenae@ugent.be
 Abstract: The Aggregator Protocol defines an HTTP interface for discovering aggregator deployments,
   registering aggregator instances, and managing services that execute data transformations. The protocol
   leverages OIDC and User-Managed Access (UMA) for authentication and authorization, enabling secure access
@@ -287,7 +291,7 @@ Transformation {#data-model-transformation}
 An aggregator transformation defines a well-described functional interface using the Function Ontology [[!FNO]].
 Each transformation **MUST** be described as an `fno:Function` that **SHOULD** use `dct:description` to provide a 
 human-readable description of the transformation. Each transformation **MAY** use a `fno:name` to provide a short name for 
-the transformation, but clients **SHOULD** NOT rely on this property for unique identification. The transformation **MAY** 
+the transformation, but clients **SHOULD NOT** rely on this property for unique identification. The transformation **MAY** 
 describe zero or more `fno:Parameters` and `fno:Outputs` using the `fno:expects` and `fno:returns` properties respectively. 
 Each parameter and output:
   - **MUST** be a `fno:Parameter` or `fno:Output` respectively.
@@ -753,12 +757,12 @@ URL; the `client_identifier` property in the Aggregator Server Description **MUS
 Client ID Document **MUST** conform to the OAuth Client ID Metadata Document specification [[!Client-ID]]. In the case for the 
 aggregator, the `redirect_uris` property is **OPTIONAL** instead of **REQUIRED**, as multiple clients **MAY** create an Aggregator on 
 the same Aggregator Server (depending on the implementation). Adding this property allows an Aggregator Server 
-implementation to restrict which clients **MAY** create aggregators on the server.
+implementation to restrict which clients may create aggregators on the server.
 
 Server-level Transformation Catalog {#server-level-transformation-catalog}
 --------------------------------------------------------------------------
 
-TThe Transformation Catalog is an RDF document whose base resource, identified by the document's
+The Transformation Catalog is an RDF document whose base resource, identified by the document's
 own retrieval URL, **MUST** be described as an `aggr:TransformationCatalog` ([[#data-model-tf-catalog]]). 
 Resources referenced by the Transformation Catalog **MAY** either be included directly in the RDF document or 
 hosted by the Aggregator Server in separate documents.
@@ -1052,7 +1056,7 @@ WebID.
 
 Using the obtained tokens, the Aggregator Server creates an aggregator linked to the user, and returns the
 aggregator description ([[#aggregator-description]]).
-The aggregator **SHOULD** not give these tokens or credentials to the client.
+The aggregator **SHOULD NOT** give these tokens or credentials to the client.
 
 <div class="example">
 ```http
@@ -1309,7 +1313,7 @@ Content-Type: application/json
 
 The Aggregator securely stores the `device_code` and generates a random `state` value to track the pending
 management flow. It responds to the client with the `state`, `user_code`, `verification_uri`, `expires_in`, and the
-optional other parameters. The `device_code` is confidential and **MUST** not be returned to the client.
+optional other parameters. The `device_code` is confidential and **MUST NOT** be returned to the client.
 
 <div class="example">
 ```http
@@ -1899,8 +1903,14 @@ assume a fixed path. Examples shown in this section use `https://aggregator.exam
 
 The Service Collection Endpoint **MUST** allow `POST` requests to deploy a new service.
 
-The request body **MUST** be a JSON-LD payload using at least the predefined JSON-LD context
-`https://w3id.org/aggregator/contexts/aggregator.jsonld`, representing an `aggr:ServiceRequest`.
+The Service Collection Endpoint **MAY** allow `POST` requests to deploy new services. The supported content types **MUST** be
+advertised via the `Accept-Post` header defined in [[!LDP]]. The `POST` request to deploy a new services **MUST** be 
+authorized with the `create` scope on the Service Collection Endpoint.
+
+The request body **MAY** allow `POST` requests to deploy new services. The supported content types **MUST** be
+advertised via the `Accept-Post` header defined in [[!LDP]]. If the request body is a JSON-LD payload, it **MUST** use at 
+least the predefined JSON-LD context `https://w3id.org/aggregator/contexts/aggregator.jsonld`, representing an 
+`aggr:ServiceRequest`.
 The `aggr:ServiceRequest`:
 - **MUST** be the only `aggr:ServiceRequest` described in the request body.
 - **MUST** be identified using either a unique URI or a blank node.
@@ -2417,7 +2427,7 @@ with this property because they remain `fno:Function` resources.
 **domain:** [aggr:TransformationCatalog](https://w3id.org/aggregator#TransformationCatalog)<br>
 **range:** [fno:Function](https://w3id.org/function/spec/#Function)
 
-### aggr:hasAppliedTransformation ### {#aggr-has-applied-function-property}
+### aggr:hasAppliedTransformation ### {#hasAppliedTransformation}
 Links an `aggr:TransformationCatalog` to a reusable `fno:AppliedFunction` template it advertises.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
@@ -2489,11 +2499,29 @@ Links a `dcat:Dataset` exposed by an `aggr:Service` to the `fno:Output` it repre
 **domain:** [dcat:Dataset](https://www.w3.org/TR/vocab-dcat-3/#Class:Dataset)<br>
 **range:** [fno:Output](https://w3id.org/function/spec/#Output)
 
-### aggr:fromService ### {#fromService}
-Links a service output distribution to the `aggr:Service` that exposes it.
+### aggr:fromAggregator ### {#fromAggregator}
+References the base URL of the `aggr:Aggregator` an Aggregator Instance (or Aggregator Service) resource belongs to.
+Used as an HTTP `Link` header relation ([[!Web-Linking]]) to discover the enclosing Aggregator Instance.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [dcat:Distribution](https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution)<br>
+**domain:** [rdfs:Resource](https://www.w3.org/TR/rdf-schema/#ch_resource)<br>
+**range:** [aggr:Aggregator](https://w3id.org/aggregator#Aggregator)
+
+### aggr:fromServer ### {#fromServer}
+References the base URL of the `aggr:AggregatorServer` an Aggregator Server, Aggregator Instance, or Aggregator Service
+resource belongs to. Used as an HTTP `Link` header relation ([[!Web-Linking]]) to discover the enclosing Aggregator Server.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [rdfs:Resource](https://www.w3.org/TR/rdf-schema/#ch_resource)<br>
+**range:** [aggr:AggregatorServer](https://w3id.org/aggregator#AggregatorServer)
+
+### aggr:fromService ### {#fromService}
+References the base URL of the `aggr:Service` an Aggregator Service resource belongs to.
+Used as an HTTP `Link` header relation ([[!Web-Linking]]) to discover the enclosing Aggregator Service.
+It **MAY** also be used to link a service output `dcat:Distribution` to the `aggr:Service` that exposes it.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [rdfs:Resource](https://www.w3.org/TR/rdf-schema/#ch_resource)<br>
 **range:** [aggr:Service](https://w3id.org/aggregator#Service)
 
 ### aggr:provenanceLog ### {#provenanceLog}

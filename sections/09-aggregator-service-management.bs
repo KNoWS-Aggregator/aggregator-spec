@@ -26,8 +26,14 @@ assume a fixed path. Examples shown in this section use `https://aggregator.exam
 
 The Service Collection Endpoint **MUST** allow `POST` requests to deploy a new service.
 
-The request body **MUST** be a JSON-LD payload using at least the predefined JSON-LD context
-`https://w3id.org/aggregator/contexts/aggregator.jsonld`, representing an `aggr:ServiceRequest`.
+The Service Collection Endpoint **MAY** allow `POST` requests to deploy new services. The supported content types **MUST** be
+advertised via the `Accept-Post` header defined in [[!LDP]]. The `POST` request to deploy a new services **MUST** be 
+authorized with the `create` scope on the Service Collection Endpoint.
+
+The request body **MAY** allow `POST` requests to deploy new services. The supported content types **MUST** be
+advertised via the `Accept-Post` header defined in [[!LDP]]. If the request body is a JSON-LD payload, it **MUST** use at 
+least the predefined JSON-LD context `https://w3id.org/aggregator/contexts/aggregator.jsonld`, representing an 
+`aggr:ServiceRequest`.
 The `aggr:ServiceRequest`:
 - **MUST** be the only `aggr:ServiceRequest` described in the request body.
 - **MUST** be identified using either a unique URI or a blank node.

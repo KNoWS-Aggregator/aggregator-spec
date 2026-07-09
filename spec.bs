@@ -5,6 +5,10 @@ Level: none
 Status: LD
 Editor: Maarten Vandenbrande, Ghent University - imec http://idlab.ugent.be/, maarten.vandenbrande@ugent.be
 Editor: Pol Nachtergaele, Ghent University - imec http://idlab.ugent.be/, pol.nachtergaele@ugent.be
+Editor: Els de Vleeschauwer, Ghent University - imec http://idlab.ugent.be/, els.devleeschauwer@ugent.be
+Editor: Ben De Meester, Ghent University - imec http://idlab.ugent.be/, ben.demeester@ugent.be
+Editor: Pieter Bonte, KU Leuven Campus Kulak, pieter.bonte@kuleuven.be
+Editor: Femke Ongenae, Ghent University - imec http://idlab.ugent.be/, femke.ongenae@ugent.be
 Abstract: The Aggregator Protocol defines an HTTP interface for discovering aggregator deployments,
   registering aggregator instances, and managing services that execute data transformations. The protocol
   leverages OIDC and User-Managed Access (UMA) for authentication and authorization, enabling secure access

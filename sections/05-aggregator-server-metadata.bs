@@ -81,12 +81,12 @@ URL; the `client_identifier` property in the Aggregator Server Description **MUS
 Client ID Document **MUST** conform to the OAuth Client ID Metadata Document specification [[!Client-ID]]. In the case for the 
 aggregator, the `redirect_uris` property is **OPTIONAL** instead of **REQUIRED**, as multiple clients **MAY** create an Aggregator on 
 the same Aggregator Server (depending on the implementation). Adding this property allows an Aggregator Server 
-implementation to restrict which clients **MAY** create aggregators on the server.
+implementation to restrict which clients may create aggregators on the server.
 
 Server-level Transformation Catalog {#server-level-transformation-catalog}
 --------------------------------------------------------------------------
 
-TThe Transformation Catalog is an RDF document whose base resource, identified by the document's
+The Transformation Catalog is an RDF document whose base resource, identified by the document's
 own retrieval URL, **MUST** be described as an `aggr:TransformationCatalog` ([[#data-model-tf-catalog]]). 
 Resources referenced by the Transformation Catalog **MAY** either be included directly in the RDF document or 
 hosted by the Aggregator Server in separate documents.

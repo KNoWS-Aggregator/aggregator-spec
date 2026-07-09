@@ -2046,7 +2046,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p data-fill-with="logo"></p>
    <h1 class="no-ref p-name" id="title">Aggregator Specification</h1>
    <h2 class="heading no-num no-ref no-toc settled" id="profile-and-date"><span class="content">Living Document,
-    <time class="dt-updated" datetime="2026-06-19">19 June 2026</time></span></h2>
+    <time class="dt-updated" datetime="2026-07-09">9 July 2026</time></span></h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>Previous Versions:
@@ -2054,13 +2054,17 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
      <dt class="editor">Editors:
      <dd class="editor h-card p-author vcard"><a class="email fn p-name u-email" href="mailto:maarten.vandenbrande@ugent.be">Maarten Vandenbrande</a> (<a class="org p-org" href="http://idlab.ugent.be/">Ghent University - imec</a>)
      <dd class="editor h-card p-author vcard"><a class="email fn p-name u-email" href="mailto:pol.nachtergaele@ugent.be">Pol Nachtergaele</a> (<a class="org p-org" href="http://idlab.ugent.be/">Ghent University - imec</a>)
+     <dd class="editor h-card p-author vcard"><a class="email fn p-name u-email" href="mailto:els.devleeschauwer@ugent.be">Els de Vleeschauwer</a> (<a class="org p-org" href="http://idlab.ugent.be/">Ghent University - imec</a>)
+     <dd class="editor h-card p-author vcard"><a class="email fn p-name u-email" href="mailto:ben.demeester@ugent.be">Ben De Meester</a> (<a class="org p-org" href="http://idlab.ugent.be/">Ghent University - imec</a>)
+     <dd class="editor h-card p-author vcard"><a class="email fn p-name u-email" href="mailto:pieter.bonte@kuleuven.be">Pieter Bonte</a> (<span class="org p-org">KU Leuven Campus Kulak</span>)
+     <dd class="editor h-card p-author vcard"><a class="email fn p-name u-email" href="mailto:femke.ongenae@ugent.be">Femke Ongenae</a> (<a class="org p-org" href="http://idlab.ugent.be/">Ghent University - imec</a>)
     </dl>
    </div>
    <div data-fill-with="warning"></div>
    <p class="copyright" data-fill-with="copyright"><a href="http://creativecommons.org/publicdomain/zero/1.0/" rel="license"><img alt="CC0" height="15" src="https://licensebuttons.net/p/zero/1.0/80x15.png" width="80"></a>
 To the extent possible under law, the editors have waived all copyright
 and related or neighboring rights to this work.
-In addition, as of 19 June 2026,
+In addition, as of 9 July 2026,
 the editors have made this specification available under the
 <a href="https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0" rel="license">Open Web Foundation Agreement Version 1.0</a>,
 which is available at https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0.
@@ -2205,7 +2209,7 @@ to protected derived resources.</p>
         <li><a href="#serviceCollectionEndpoint"><span class="secno">10.2.4</span> <span class="content">aggr:serviceCollectionEndpoint</span></a>
         <li><a href="#hasService"><span class="secno">10.2.5</span> <span class="content">aggr:hasService</span></a>
         <li><a href="#hasTransformation"><span class="secno">10.2.6</span> <span class="content">aggr:hasTransformation</span></a>
-        <li><a href="#aggr-has-applied-function-property"><span class="secno">10.2.7</span> <span class="content">aggr:hasAppliedTransformation</span></a>
+        <li><a href="#hasAppliedTransformation"><span class="secno">10.2.7</span> <span class="content">aggr:hasAppliedTransformation</span></a>
         <li><a href="#hasAlgorithm"><span class="secno">10.2.8</span> <span class="content">aggr:hasAlgorithm</span></a>
         <li><a href="#hasMapping"><span class="secno">10.2.9</span> <span class="content">aggr:hasMapping</span></a>
         <li><a href="#hasComposition"><span class="secno">10.2.10</span> <span class="content">aggr:hasComposition</span></a>
@@ -2215,15 +2219,17 @@ to protected derived resources.</p>
         <li><a href="#applies"><span class="secno">10.2.14</span> <span class="content">aggr:applies</span></a>
         <li><a href="#implements"><span class="secno">10.2.15</span> <span class="content">aggr:implements</span></a>
         <li><a href="#forOutput"><span class="secno">10.2.16</span> <span class="content">aggr:forOutput</span></a>
-        <li><a href="#fromService"><span class="secno">10.2.17</span> <span class="content">aggr:fromService</span></a>
-        <li><a href="#provenanceLog"><span class="secno">10.2.18</span> <span class="content">aggr:provenanceLog</span></a>
-        <li><a href="#hasActivity"><span class="secno">10.2.19</span> <span class="content">aggr:hasActivity</span></a>
-        <li><a href="#managementEndpoint"><span class="secno">10.2.20</span> <span class="content">aggr:managementEndpoint</span></a>
-        <li><a href="#supportedManagementFlow"><span class="secno">10.2.21</span> <span class="content">aggr:supportedManagementFlow</span></a>
-        <li><a href="#managementRequestFormatSupported"><span class="secno">10.2.22</span> <span class="content">aggr:managementRequestFormatSupported</span></a>
-        <li><a href="#specVersion"><span class="secno">10.2.23</span> <span class="content">aggr:specVersion</span></a>
-        <li><a href="#clientIdentifier"><span class="secno">10.2.24</span> <span class="content">aggr:clientIdentifier</span></a>
-        <li><a href="#transformationCatalog"><span class="secno">10.2.25</span> <span class="content">aggr:transformationCatalog</span></a>
+        <li><a href="#fromAggregator"><span class="secno">10.2.17</span> <span class="content">aggr:fromAggregator</span></a>
+        <li><a href="#fromServer"><span class="secno">10.2.18</span> <span class="content">aggr:fromServer</span></a>
+        <li><a href="#fromService"><span class="secno">10.2.19</span> <span class="content">aggr:fromService</span></a>
+        <li><a href="#provenanceLog"><span class="secno">10.2.20</span> <span class="content">aggr:provenanceLog</span></a>
+        <li><a href="#hasActivity"><span class="secno">10.2.21</span> <span class="content">aggr:hasActivity</span></a>
+        <li><a href="#managementEndpoint"><span class="secno">10.2.22</span> <span class="content">aggr:managementEndpoint</span></a>
+        <li><a href="#supportedManagementFlow"><span class="secno">10.2.23</span> <span class="content">aggr:supportedManagementFlow</span></a>
+        <li><a href="#managementRequestFormatSupported"><span class="secno">10.2.24</span> <span class="content">aggr:managementRequestFormatSupported</span></a>
+        <li><a href="#specVersion"><span class="secno">10.2.25</span> <span class="content">aggr:specVersion</span></a>
+        <li><a href="#clientIdentifier"><span class="secno">10.2.26</span> <span class="content">aggr:clientIdentifier</span></a>
+        <li><a href="#transformationCatalog"><span class="secno">10.2.27</span> <span class="content">aggr:transformationCatalog</span></a>
        </ol>
       <li>
        <a href="#vocabulary-claim-types"><span class="secno">10.3</span> <span class="content">Claim Types</span></a>
@@ -2450,7 +2456,7 @@ specialized member names: <code>https://w3id.org/aggregator/contexts/aggregator-
    <p>An aggregator transformation defines a well-described functional interface using the Function Ontology <a data-link-type="biblio" href="#biblio-fno" title="Function Ontology (FnO)">[FNO]</a>.
 Each transformation <strong>MUST</strong> be described as an <code>fno:Function</code> that <strong>SHOULD</strong> use <code>dct:description</code> to provide a 
 human-readable description of the transformation. Each transformation <strong>MAY</strong> use a <code>fno:name</code> to provide a short name for 
-the transformation, but clients <strong>SHOULD</strong> NOT rely on this property for unique identification. The transformation <strong>MAY</strong> 
+the transformation, but clients <strong>SHOULD NOT</strong> rely on this property for unique identification. The transformation <strong>MAY</strong> 
 describe zero or more <code>fno:Parameters</code> and <code>fno:Outputs</code> using the <code>fno:expects</code> and <code>fno:returns</code> properties respectively. 
 Each parameter and output:</p>
    <ul>
@@ -2897,12 +2903,12 @@ in Turtle). Clients <strong>MAY</strong> rely on this type statement when consum
     <dd data-md>
      <p>The value is a string containing the absolute URL of the Aggregator Management Endpoint (<a href="#aggregator-management-endpoint">§ 6.1 Aggregator Management Endpoint</a>);
 in the RDF representations, this member maps to the predicate <code>aggr:managementEndpoint</code> 
-(<a href="#managementEndpoint">§ 10.2.20 aggr:managementEndpoint</a>).</p>
+(<a href="#managementEndpoint">§ 10.2.22 aggr:managementEndpoint</a>).</p>
     <dt data-md><strong>supported_management_flows</strong> (REQUIRED):
     <dd data-md>
      <p>The value is a JSON array of strings identifying the supported management flow tokens at <code>management_endpoint</code>; in
 the RDF representations, each entry maps to an <code>aggr:supportedManagementFlow</code> triple 
-(<a href="#supportedManagementFlow">§ 10.2.21 aggr:supportedManagementFlow</a>) whose object is the corresponding flow class IRI.</p>
+(<a href="#supportedManagementFlow">§ 10.2.23 aggr:supportedManagementFlow</a>) whose object is the corresponding flow class IRI.</p>
     <dd data-md>
      <p>Each member <strong>MUST</strong> be one of the management flow tokens defined in <a href="#aggregator-management-endpoint">§ 6.1 Aggregator Management Endpoint</a>:</p>
      <ul>
@@ -2919,23 +2925,23 @@ the RDF representations, each entry maps to an <code>aggr:supportedManagementFlo
     <dd data-md>
      <p>The value is a JSON array of strings identifying the supported request formats for the
 <code>management_endpoint</code>. Each entry <strong>MUST</strong> be a media type; in RDF representations, each entry maps to
-an <code>aggr:managementRequestFormatSupported</code> triple (<a href="#managementRequestFormatSupported">§ 10.2.22 aggr:managementRequestFormatSupported</a>).
+an <code>aggr:managementRequestFormatSupported</code> triple (<a href="#managementRequestFormatSupported">§ 10.2.24 aggr:managementRequestFormatSupported</a>).
 Servers <strong>MUST</strong> include either <code>application/json</code> or <code>application/x-www-form-urlencoded</code> or both.</p>
     <dt data-md><strong>version</strong> (REQUIRED):
     <dd data-md>
      <p>The value is a string containing the semantic version (<a data-link-type="biblio" href="#biblio-semver" title="Semantic Versioning 2.0.0">[SEMVER]</a>) of the Aggregator specification that the server
 adheres to; in the RDF representations, this member maps to the predicate <code>aggr:specVersion</code> 
-(<a href="#specVersion">§ 10.2.23 aggr:specVersion</a>).</p>
+(<a href="#specVersion">§ 10.2.25 aggr:specVersion</a>).</p>
     <dt data-md><strong>client_identifier</strong> (REQUIRED):
     <dd data-md>
      <p>The value is a string containing the absolute URL of the Client ID Document (<a href="#client-id-document">§ 5.2 Client ID Document</a>); in
 the RDF representations, this member maps to the predicate <code>aggr:clientIdentifier</code> 
-(<a href="#clientIdentifier">§ 10.2.24 aggr:clientIdentifier</a>).</p>
+(<a href="#clientIdentifier">§ 10.2.26 aggr:clientIdentifier</a>).</p>
     <dt data-md><strong>transformation_catalog</strong> (REQUIRED):
     <dd data-md>
      <p>The value is a string containing the absolute URL of the server-level Transformation Catalog
 (<a href="#server-level-transformation-catalog">§ 5.3 Server-level Transformation Catalog</a>); in the RDF representations, this member maps to the predicate
-<code>aggr:transformationCatalog</code> (<a href="#transformationCatalog">§ 10.2.25 aggr:transformationCatalog</a>).</p>
+<code>aggr:transformationCatalog</code> (<a href="#transformationCatalog">§ 10.2.27 aggr:transformationCatalog</a>).</p>
    </dl>
    <div class="example" id="example-c3dc5f2c">
     <a class="self-link" href="#example-c3dc5f2c"></a>
@@ -2965,9 +2971,9 @@ URL; the <code>client_identifier</code> property in the Aggregator Server Descri
 Client ID Document <strong>MUST</strong> conform to the OAuth Client ID Metadata Document specification <a data-link-type="biblio" href="#biblio-client-id" title="OAuth Client ID Metadata Document">[Client-ID]</a>. In the case for the 
 aggregator, the <code>redirect_uris</code> property is <strong>OPTIONAL</strong> instead of <strong>REQUIRED</strong>, as multiple clients <strong>MAY</strong> create an Aggregator on 
 the same Aggregator Server (depending on the implementation). Adding this property allows an Aggregator Server 
-implementation to restrict which clients <strong>MAY</strong> create aggregators on the server.</p>
+implementation to restrict which clients may create aggregators on the server.</p>
    <h3 class="heading settled" data-level="5.3" id="server-level-transformation-catalog"><span class="secno">5.3. </span><span class="content">Server-level Transformation Catalog</span><a class="self-link" href="#server-level-transformation-catalog"></a></h3>
-   <p>TThe Transformation Catalog is an RDF document whose base resource, identified by the document’s
+   <p>The Transformation Catalog is an RDF document whose base resource, identified by the document’s
 own retrieval URL, <strong>MUST</strong> be described as an <code>aggr:TransformationCatalog</code> (<a href="#data-model-tf-catalog">§ 4.2 Transformation Catalog</a>). 
 Resources referenced by the Transformation Catalog <strong>MAY</strong> either be included directly in the RDF document or 
 hosted by the Aggregator Server in separate documents.</p>
@@ -3312,7 +3318,7 @@ WebID.</p>
    <p><strong>3. Aggregator Server creates an aggregator</strong></p>
    <p>Using the obtained tokens, the Aggregator Server creates an aggregator linked to the user, and returns the
 aggregator description (<a href="#aggregator-description">§ 8.1 Aggregator Description</a>).
-The aggregator <strong>SHOULD</strong> not give these tokens or credentials to the client.</p>
+The aggregator <strong>SHOULD NOT</strong> give these tokens or credentials to the client.</p>
    <div class="example" id="example-5a4cae7b">
     <a class="self-link" href="#example-5a4cae7b"></a>
 
@@ -3533,7 +3539,7 @@ expires_in, and other optional parameters.</p>
    <p><strong>1.3 Aggregator Server returns device authorization parameters</strong></p>
    <p>The Aggregator securely stores the <code>device_code</code> and generates a random <code>state</code> value to track the pending
 management flow. It responds to the client with the <code>state</code>, <code>user_code</code>, <code>verification_uri</code>, <code>expires_in</code>, and the
-optional other parameters. The <code>device_code</code> is confidential and <strong>MUST</strong> not be returned to the client.</p>
+optional other parameters. The <code>device_code</code> is confidential and <strong>MUST NOT</strong> be returned to the client.</p>
    <div class="example" id="example-68586188">
     <a class="self-link" href="#example-68586188"></a>
 
@@ -3995,7 +4001,7 @@ the predicate <code>aggr:tokenExpiry</code> (<a href="#tokenExpiry">§ 10.2.3 
     <dd data-md>
      <p>The value is a string containing the absolute URL of the instance’s Transformations Endpoint
 (<a href="#instance-level-transformation-catalog">§ 8.2 Instance-level Transformation Catalog</a>); in the RDF representations, this member maps to the predicate
-<code>aggr:transformationCatalog</code> (<a href="#transformationCatalog">§ 10.2.25 aggr:transformationCatalog</a>).</p>
+<code>aggr:transformationCatalog</code> (<a href="#transformationCatalog">§ 10.2.27 aggr:transformationCatalog</a>).</p>
     <dt data-md><strong>service_collection_endpoint</strong> (<strong>REQUIRED</strong>):
     <dd data-md>
      <p>The value is a string containing the absolute URL of the instance’s Service Collection to create and fetch the Aggregator
@@ -4058,8 +4064,13 @@ using the <code>service_collection_endpoint</code> field. Clients <strong>MUST</
 assume a fixed path. Examples shown in this section use <code>https://aggregator.example/agg1/services</code> for illustration purposes only.</p>
    <h4 class="heading settled" data-level="9.1.1" id="service-deployment"><span class="secno">9.1.1. </span><span class="content">Deploying a Service</span><a class="self-link" href="#service-deployment"></a></h4>
    <p>The Service Collection Endpoint <strong>MUST</strong> allow <code>POST</code> requests to deploy a new service.</p>
-   <p>The request body <strong>MUST</strong> be a JSON-LD payload using at least the predefined JSON-LD context
-<code>https://w3id.org/aggregator/contexts/aggregator.jsonld</code>, representing an <code>aggr:ServiceRequest</code>.
+   <p>The Service Collection Endpoint <strong>MAY</strong> allow <code>POST</code> requests to deploy new services. The supported content types <strong>MUST</strong> be
+advertised via the <code>Accept-Post</code> header defined in <a data-link-type="biblio" href="#biblio-ldp" title="Linked Data Platform 1.0">[LDP]</a>. The <code>POST</code> request to deploy a new services <strong>MUST</strong> be 
+authorized with the <code>create</code> scope on the Service Collection Endpoint.</p>
+   <p>The request body <strong>MAY</strong> allow <code>POST</code> requests to deploy new services. The supported content types <strong>MUST</strong> be
+advertised via the <code>Accept-Post</code> header defined in <a data-link-type="biblio" href="#biblio-ldp" title="Linked Data Platform 1.0">[LDP]</a>. If the request body is a JSON-LD payload, it <strong>MUST</strong> use at 
+least the predefined JSON-LD context <code>https://w3id.org/aggregator/contexts/aggregator.jsonld</code>, representing an 
+<code>aggr:ServiceRequest</code>.
 The <code>aggr:ServiceRequest</code>:</p>
    <ul>
     <li data-md>
@@ -4633,7 +4644,7 @@ with this property because they remain <code>fno:Function</code> resources.
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#TransformationCatalog">aggr:TransformationCatalog</a><br>
 <strong>range:</strong> <a href="https://w3id.org/function/spec/#Function">fno:Function</a></p>
-   <h4 class="heading settled" data-level="10.2.7" id="aggr-has-applied-function-property"><span class="secno">10.2.7. </span><span class="content">aggr:hasAppliedTransformation</span><a class="self-link" href="#aggr-has-applied-function-property"></a></h4>
+   <h4 class="heading settled" data-level="10.2.7" id="hasAppliedTransformation"><span class="secno">10.2.7. </span><span class="content">aggr:hasAppliedTransformation</span><a class="self-link" href="#hasAppliedTransformation"></a></h4>
    
 Links an <code>aggr:TransformationCatalog</code> to a reusable <code>fno:AppliedFunction</code> template it advertises.
 
@@ -4715,15 +4726,35 @@ Links a <code>dcat:Dataset</code> exposed by an <code>aggr:Service</code> to the
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://www.w3.org/TR/vocab-dcat-3/#Class:Dataset">dcat:Dataset</a><br>
 <strong>range:</strong> <a href="https://w3id.org/function/spec/#Output">fno:Output</a></p>
-   <h4 class="heading settled" data-level="10.2.17" id="fromService"><span class="secno">10.2.17. </span><span class="content">aggr:fromService</span><a class="self-link" href="#fromService"></a></h4>
+   <h4 class="heading settled" data-level="10.2.17" id="fromAggregator"><span class="secno">10.2.17. </span><span class="content">aggr:fromAggregator</span><a class="self-link" href="#fromAggregator"></a></h4>
    
-Links a service output distribution to the <code>aggr:Service</code> that exposes it.
+References the base URL of the <code>aggr:Aggregator</code> an Aggregator Instance (or Aggregator Service) resource belongs to.
+Used as an HTTP <code>Link</code> header relation (<a data-link-type="biblio" href="#biblio-web-linking" title="Web Linking">[Web-Linking]</a>) to discover the enclosing Aggregator Instance.
 
 
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
-<strong>domain:</strong> <a href="https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution">dcat:Distribution</a><br>
+<strong>domain:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_resource">rdfs:Resource</a><br>
+<strong>range:</strong> <a href="https://w3id.org/aggregator#Aggregator">aggr:Aggregator</a></p>
+   <h4 class="heading settled" data-level="10.2.18" id="fromServer"><span class="secno">10.2.18. </span><span class="content">aggr:fromServer</span><a class="self-link" href="#fromServer"></a></h4>
+   
+References the base URL of the <code>aggr:AggregatorServer</code> an Aggregator Server, Aggregator Instance, or Aggregator Service
+resource belongs to. Used as an HTTP <code>Link</code> header relation (<a data-link-type="biblio" href="#biblio-web-linking" title="Web Linking">[Web-Linking]</a>) to discover the enclosing Aggregator Server.
+
+
+   <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
+<strong>domain:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_resource">rdfs:Resource</a><br>
+<strong>range:</strong> <a href="https://w3id.org/aggregator#AggregatorServer">aggr:AggregatorServer</a></p>
+   <h4 class="heading settled" data-level="10.2.19" id="fromService"><span class="secno">10.2.19. </span><span class="content">aggr:fromService</span><a class="self-link" href="#fromService"></a></h4>
+   
+References the base URL of the <code>aggr:Service</code> an Aggregator Service resource belongs to.
+Used as an HTTP <code>Link</code> header relation (<a data-link-type="biblio" href="#biblio-web-linking" title="Web Linking">[Web-Linking]</a>) to discover the enclosing Aggregator Service.
+It <strong>MAY</strong> also be used to link a service output <code>dcat:Distribution</code> to the <code>aggr:Service</code> that exposes it.
+
+
+   <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
+<strong>domain:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_resource">rdfs:Resource</a><br>
 <strong>range:</strong> <a href="https://w3id.org/aggregator#Service">aggr:Service</a></p>
-   <h4 class="heading settled" data-level="10.2.18" id="provenanceLog"><span class="secno">10.2.18. </span><span class="content">aggr:provenanceLog</span><a class="self-link" href="#provenanceLog"></a></h4>
+   <h4 class="heading settled" data-level="10.2.20" id="provenanceLog"><span class="secno">10.2.20. </span><span class="content">aggr:provenanceLog</span><a class="self-link" href="#provenanceLog"></a></h4>
    
 Links an <code>aggr:Service</code> to its provenance log.
 
@@ -4731,7 +4762,7 @@ Links an <code>aggr:Service</code> to its provenance log.
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#Service">aggr:Service</a><br>
 <strong>range:</strong> <a href="https://w3id.org/aggregator#ProvenanceLog">aggr:ProvenanceLog</a></p>
-   <h4 class="heading settled" data-level="10.2.19" id="hasActivity"><span class="secno">10.2.19. </span><span class="content">aggr:hasActivity</span><a class="self-link" href="#hasActivity"></a></h4>
+   <h4 class="heading settled" data-level="10.2.21" id="hasActivity"><span class="secno">10.2.21. </span><span class="content">aggr:hasActivity</span><a class="self-link" href="#hasActivity"></a></h4>
    
 Links an <code>aggr:ProvenanceLog</code> to an activity it includes.
 
@@ -4739,7 +4770,7 @@ Links an <code>aggr:ProvenanceLog</code> to an activity it includes.
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#ProvenanceLog">aggr:ProvenanceLog</a><br>
 <strong>range:</strong> <a href="https://w3id.org/function/spec/#Execution">fno:Execution</a></p>
-   <h4 class="heading settled" data-level="10.2.20" id="managementEndpoint"><span class="secno">10.2.20. </span><span class="content">aggr:managementEndpoint</span><a class="self-link" href="#managementEndpoint"></a></h4>
+   <h4 class="heading settled" data-level="10.2.22" id="managementEndpoint"><span class="secno">10.2.22. </span><span class="content">aggr:managementEndpoint</span><a class="self-link" href="#managementEndpoint"></a></h4>
    
 Links an <code>aggr:AggregatorServer</code> to its management endpoint.
 
@@ -4747,7 +4778,7 @@ Links an <code>aggr:AggregatorServer</code> to its management endpoint.
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#AggregatorServer">aggr:AggregatorServer</a><br>
 <strong>range:</strong> <a href="https://www.w3.org/TR/xmlschema11-2/#anyURI">xsd:anyURI</a></p>
-   <h4 class="heading settled" data-level="10.2.21" id="supportedManagementFlow"><span class="secno">10.2.21. </span><span class="content">aggr:supportedManagementFlow</span><a class="self-link" href="#supportedManagementFlow"></a></h4>
+   <h4 class="heading settled" data-level="10.2.23" id="supportedManagementFlow"><span class="secno">10.2.23. </span><span class="content">aggr:supportedManagementFlow</span><a class="self-link" href="#supportedManagementFlow"></a></h4>
    
 Lists the management flows advertised by an <code>aggr:AggregatorServer</code>.
 
@@ -4755,7 +4786,7 @@ Lists the management flows advertised by an <code>aggr:AggregatorServer</code>.
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#AggregatorServer">aggr:AggregatorServer</a><br>
 <strong>range:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_class">rdfs:Class</a> (expected to be an <a href="https://w3id.org/aggregator#ManagementFlow">aggr:ManagementFlow</a> class)</p>
-   <h4 class="heading settled" data-level="10.2.22" id="managementRequestFormatSupported"><span class="secno">10.2.22. </span><span class="content">aggr:managementRequestFormatSupported</span><a class="self-link" href="#managementRequestFormatSupported"></a></h4>
+   <h4 class="heading settled" data-level="10.2.24" id="managementRequestFormatSupported"><span class="secno">10.2.24. </span><span class="content">aggr:managementRequestFormatSupported</span><a class="self-link" href="#managementRequestFormatSupported"></a></h4>
    
 Lists the supported request formats for an <code>aggr:AggregatorServer</code> management endpoint.
 
@@ -4763,7 +4794,7 @@ Lists the supported request formats for an <code>aggr:AggregatorServer</code> ma
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#AggregatorServer">aggr:AggregatorServer</a><br>
 <strong>range:</strong> <a href="https://www.w3.org/TR/xmlschema11-2/#string">xsd:string</a></p>
-   <h4 class="heading settled" data-level="10.2.23" id="specVersion"><span class="secno">10.2.23. </span><span class="content">aggr:specVersion</span><a class="self-link" href="#specVersion"></a></h4>
+   <h4 class="heading settled" data-level="10.2.25" id="specVersion"><span class="secno">10.2.25. </span><span class="content">aggr:specVersion</span><a class="self-link" href="#specVersion"></a></h4>
    
 States which version of this specification an <code>aggr:AggregatorServer</code> implements.
 
@@ -4771,7 +4802,7 @@ States which version of this specification an <code>aggr:AggregatorServer</code>
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#AggregatorServer">aggr:AggregatorServer</a><br>
 <strong>range:</strong> <a href="https://www.w3.org/TR/xmlschema11-2/#string">xsd:string</a></p>
-   <h4 class="heading settled" data-level="10.2.24" id="clientIdentifier"><span class="secno">10.2.24. </span><span class="content">aggr:clientIdentifier</span><a class="self-link" href="#clientIdentifier"></a></h4>
+   <h4 class="heading settled" data-level="10.2.26" id="clientIdentifier"><span class="secno">10.2.26. </span><span class="content">aggr:clientIdentifier</span><a class="self-link" href="#clientIdentifier"></a></h4>
    
 Links an <code>aggr:AggregatorServer</code> to its Client ID Document.
 
@@ -4779,7 +4810,7 @@ Links an <code>aggr:AggregatorServer</code> to its Client ID Document.
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#AggregatorServer">aggr:AggregatorServer</a><br>
 <strong>range:</strong> <a href="https://www.w3.org/TR/xmlschema11-2/#anyURI">xsd:anyURI</a></p>
-   <h4 class="heading settled" data-level="10.2.25" id="transformationCatalog"><span class="secno">10.2.25. </span><span class="content">aggr:transformationCatalog</span><a class="self-link" href="#transformationCatalog"></a></h4>
+   <h4 class="heading settled" data-level="10.2.27" id="transformationCatalog"><span class="secno">10.2.27. </span><span class="content">aggr:transformationCatalog</span><a class="self-link" href="#transformationCatalog"></a></h4>
    
 References the transformation catalog of an <code>aggr:Aggregator</code> (its instance-level transformation catalog) or an
 <code>aggr:AggregatorServer</code> (its server-level transformation catalog).
@@ -4982,6 +5013,8 @@ Identifier for the UMA <code>claim_type</code> used to request or provide upstre
    <dd><a href="https://w3id.org/function/spec/"><cite>Function Ontology (FnO)</cite></a>. URL: <a href="https://w3id.org/function/spec/">https://w3id.org/function/spec/</a>
    <dt id="biblio-hydra">[Hydra]
    <dd><a href="https://www.hydra-cg.com/spec/latest/core/"><cite>Hydra Core Vocabulary</cite></a>. URL: <a href="https://www.hydra-cg.com/spec/latest/core/">https://www.hydra-cg.com/spec/latest/core/</a>
+   <dt id="biblio-ldp">[LDP]
+   <dd>Steve Speicher; John Arwe; Ashok Malhotra. <a href="https://www.w3.org/2012/ldp/hg/ldp.html"><cite>Linked Data Platform 1.0</cite></a>. URL: <a href="https://www.w3.org/2012/ldp/hg/ldp.html">https://www.w3.org/2012/ldp/hg/ldp.html</a>
    <dt id="biblio-oidc-core">[OIDC-Core]
    <dd><a href="https://openid.net/specs/openid-connect-core-1_0.html"><cite>OpenID Connect Core 1.0</cite></a>. URL: <a href="https://openid.net/specs/openid-connect-core-1_0.html">https://openid.net/specs/openid-connect-core-1_0.html</a>
    <dt id="biblio-prov-o">[PROV-O]
@@ -5002,15 +5035,15 @@ Identifier for the UMA <code>claim_type</code> used to request or provide upstre
   <h3 class="heading no-num no-ref settled" id="informative"><span class="content">Non-Normative References</span><a class="self-link" href="#informative"></a></h3>
   <dl>
    <dt id="biblio-rfc3339">[RFC3339]
-   <dd>G. Klyne; C. Newman. <a href="https://www.rfc-editor.org/rfc/rfc3339"><cite>Date and Time on the Internet: Timestamps</cite></a>. July 2002. Proposed Standard. URL: <a href="https://www.rfc-editor.org/rfc/rfc3339">https://www.rfc-editor.org/rfc/rfc3339</a>
+   <dd>G. Klyne; C. Newman. <a href="https://www.rfc-editor.org/info/rfc3339/"><cite>Date and Time on the Internet: Timestamps</cite></a>. July 2002. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc3339/">https://www.rfc-editor.org/info/rfc3339/</a>
    <dt id="biblio-rfc6749">[RFC6749]
-   <dd>D. Hardt, Ed.. <a href="https://www.rfc-editor.org/rfc/rfc6749"><cite>The OAuth 2.0 Authorization Framework</cite></a>. October 2012. Proposed Standard. URL: <a href="https://www.rfc-editor.org/rfc/rfc6749">https://www.rfc-editor.org/rfc/rfc6749</a>
+   <dd>D. Hardt, Ed.. <a href="https://www.rfc-editor.org/info/rfc6749/"><cite>The OAuth 2.0 Authorization Framework</cite></a>. October 2012. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc6749/">https://www.rfc-editor.org/info/rfc6749/</a>
    <dt id="biblio-rfc6750">[RFC6750]
-   <dd>M. Jones; D. Hardt. <a href="https://www.rfc-editor.org/rfc/rfc6750"><cite>The OAuth 2.0 Authorization Framework: Bearer Token Usage</cite></a>. October 2012. Proposed Standard. URL: <a href="https://www.rfc-editor.org/rfc/rfc6750">https://www.rfc-editor.org/rfc/rfc6750</a>
+   <dd>M. Jones; D. Hardt. <a href="https://www.rfc-editor.org/info/rfc6750/"><cite>The OAuth 2.0 Authorization Framework: Bearer Token Usage</cite></a>. October 2012. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc6750/">https://www.rfc-editor.org/info/rfc6750/</a>
    <dt id="biblio-rfc7636">[RFC7636]
-   <dd>N. Sakimura, Ed.; J. Bradley; N. Agarwal. <a href="https://www.rfc-editor.org/rfc/rfc7636"><cite>Proof Key for Code Exchange by OAuth Public Clients</cite></a>. September 2015. Proposed Standard. URL: <a href="https://www.rfc-editor.org/rfc/rfc7636">https://www.rfc-editor.org/rfc/rfc7636</a>
+   <dd>N. Sakimura, Ed.; J. Bradley; N. Agarwal. <a href="https://www.rfc-editor.org/info/rfc7636/"><cite>Proof Key for Code Exchange by OAuth Public Clients</cite></a>. September 2015. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc7636/">https://www.rfc-editor.org/info/rfc7636/</a>
    <dt id="biblio-rfc8628">[RFC8628]
-   <dd>W. Denniss; et al. <a href="https://www.rfc-editor.org/rfc/rfc8628"><cite>OAuth 2.0 Device Authorization Grant</cite></a>. August 2019. Proposed Standard. URL: <a href="https://www.rfc-editor.org/rfc/rfc8628">https://www.rfc-editor.org/rfc/rfc8628</a>
+   <dd>W. Denniss; et al. <a href="https://www.rfc-editor.org/info/rfc8628/"><cite>OAuth 2.0 Device Authorization Grant</cite></a>. August 2019. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc8628/">https://www.rfc-editor.org/info/rfc8628/</a>
    <dt id="biblio-rfc9110">[RFC9110]
    <dd>R. Fielding, Ed.; M. Nottingham, Ed.; J. Reschke, Ed.. <a href="https://httpwg.org/specs/rfc9110.html"><cite>HTTP Semantics</cite></a>. June 2022. Internet Standard. URL: <a href="https://httpwg.org/specs/rfc9110.html">https://httpwg.org/specs/rfc9110.html</a>
   </dl>

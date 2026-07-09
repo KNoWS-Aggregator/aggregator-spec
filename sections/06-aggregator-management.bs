@@ -208,7 +208,7 @@ WebID.
 
 Using the obtained tokens, the Aggregator Server creates an aggregator linked to the user, and returns the
 aggregator description ([[#aggregator-description]]).
-The aggregator **SHOULD** not give these tokens or credentials to the client.
+The aggregator **SHOULD NOT** give these tokens or credentials to the client.
 
 <div class="example">
 ```http
@@ -516,7 +516,7 @@ Content-Type: application/json
 
 The Aggregator securely stores the `device_code` and generates a random `state` value to track the pending
 management flow. It responds to the client with the `state`, `user_code`, `verification_uri`, `expires_in`, and the
-optional other parameters. The `device_code` is confidential and **MUST** not be returned to the client.
+optional other parameters. The `device_code` is confidential and **MUST NOT** be returned to the client.
 
 <div class="example">
 ```http
