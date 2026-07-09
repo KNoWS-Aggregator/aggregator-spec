@@ -2,22 +2,22 @@ Aggregator Server Metadata {#aggregator-server-metadata}
 ===============================================================
 
 This section describes the endpoints exposed by the Aggregator Server for discovery and metadata retrieval. Except 
-for the Aggregator Server Description at the server base URL, implementations MAY expose the remaining endpoints at 
-deployment-specific URLs; the server description document MUST include absolute URLs for each resource so that clients can 
+for the Aggregator Server Description at the server base URL, implementations **MUST** expose the remaining endpoints at 
+deployment-specific URLs; the server description document **MUST** include absolute URLs for each resource so that clients can 
 discover them.
 
 Aggregator Server Description {#server-description}
 ---------------------------------------------------
 
 The Aggregator Server Description allows clients to discover the Aggregator Server’s endpoints and capabilities. This 
-document MUST be available at the server base URL (i.e., `{aggregator-server-url}/`), MAY be accessible without 
-authentication or MAY require an OpenID Connect (OIDC) ID Token depending on deployment policy, and MUST provide at least 
+document **MUST** be available at the server base URL (i.e., `{aggregator-server-url}/`), **MAY** be accessible without 
+authentication or **MAY** require an OpenID Connect (OIDC) ID Token depending on deployment policy, and **MUST** provide at least 
 the following information. Each JSON member is paired with an RDF predicate from [[#vocabulary]] so the document can also 
 be served as JSON-LD or other RDF formats using content negotiation based on [[RFC9110]]:
 
-In semantically annotated representations, the Aggregator Server Description MUST state that the described resource has RDF 
+In semantically annotated representations, the Aggregator Server Description **MUST** state that the described resource has RDF 
 type `aggr:AggregatorServer` ([[#AggregatorServer]]) (e.g., via `@type` in JSON-LD or `a aggr:AggregatorServer` 
-in Turtle). Clients MAY rely on this type statement when consuming semantic representations.
+in Turtle). Clients **MAY** rely on this type statement when consuming semantic representations.
 
 : **management_endpoint** (REQUIRED):
 :: The value is a string containing the absolute URL of the Aggregator Management Endpoint ([[#aggregator-management-endpoint]]); 
@@ -27,16 +27,16 @@ in Turtle). Clients MAY rely on this type statement when consuming semantic repr
 :: The value is a JSON array of strings identifying the supported management flow tokens at `management_endpoint`; in 
     the RDF representations, each entry maps to an `aggr:supportedManagementFlow` triple 
     ([[#supportedManagementFlow]]) whose object is the corresponding flow class IRI.
-:: Each member MUST be one of the management flow tokens defined in [[#aggregator-management-endpoint]]:
+:: Each member **MUST** be one of the management flow tokens defined in [[#aggregator-management-endpoint]]:
     - `"none"` (RDF class `aggr:NoAuthFlow` ([[#NoAuthFlow]]))
     - `"provision"` (RDF class `aggr:ProvisionFlow` ([[#ProvisionFlow]]))
     - `"authorization_code"` (RDF class `aggr:AuthorizationCodeFlow` ([[#AuthorizationCodeFlow]]))
     - `"device_code"` (RDF class `aggr:DeviceCodeFlow` ([[#DeviceCodeFlow]]))
 : **supported_management_request_formats** (REQUIRED):
 :: The value is a JSON array of strings identifying the supported request formats for the
-    `management_endpoint`. Each entry MUST be a media type; in RDF representations, each entry maps to
+    `management_endpoint`. Each entry **MUST** be a media type; in RDF representations, each entry maps to
     an `aggr:managementRequestFormatSupported` triple ([[#managementRequestFormatSupported]]).
-    Servers MUST include either `application/json` or `application/x-www-form-urlencoded` or both.
+    Servers **MUST** include either `application/json` or `application/x-www-form-urlencoded` or both.
 : **version** (REQUIRED):
 :: The value is a string containing the semantic version ([[!SEMVER]]) of the Aggregator specification that the server 
     adheres to; in the RDF representations, this member maps to the predicate `aggr:specVersion` 
@@ -76,102 +76,25 @@ in Turtle). Clients MAY rely on this type statement when consuming semantic repr
 Client ID Document {#client-id-document}
 --------------------------------------------------------
 
-Endpoint that exposes the Client ID Document of the aggregator used for authorization. Servers MAY host this document at any 
-URL; the `client_identifier` property in the Aggregator Server Description MUST contain the authoritative absolute URL. The 
-Client ID Document MUST conform to the OAuth Client ID Metadata Document specification [[!Client-ID]]. In the case for the 
-aggregator, the `redirect_uris` property is OPTIONAL instead of REQUIRED, as multiple clients MAY create an Aggregator on 
+Endpoint that exposes the Client ID Document of the aggregator used for authorization. Servers **MAY** host this document at any 
+URL; the `client_identifier` property in the Aggregator Server Description **MUST** contain the authoritative absolute URL. The 
+Client ID Document **MUST** conform to the OAuth Client ID Metadata Document specification [[!Client-ID]]. In the case for the 
+aggregator, the `redirect_uris` property is **OPTIONAL** instead of **REQUIRED**, as multiple clients **MAY** create an Aggregator on 
 the same Aggregator Server (depending on the implementation). Adding this property allows an Aggregator Server 
 implementation to restrict which clients may create aggregators on the server.
 
 Server-level Transformation Catalog {#server-level-transformation-catalog}
 --------------------------------------------------------------------------
 
-The Transformation Catalog is an RDF document describing the reusable transformation resources
-([[#data-model]]) that an Aggregator Server makes available. These resources are primarily deployable
-`fno:Function`s, including composite transformations described using `fnoc:composition`. A server MAY additionally
-publish reusable `fno:AppliedFunction` templates in the same catalog. Supporting resources such as mappings,
-algorithms, and composition descriptions MAY be included in the catalog document and linked from those primary
-resources. Aggregator servers **MAY** publish this catalog at any deployment-specific URL. The URL **MUST** be advertised 
-in the [[#server-description]] via the `transformation_catalog` field. The catalog **SHOULD** support HTTP content 
-negotiation, allowing clients to request different RDF serializations (e.g., Turtle, JSON-LD). Access **MAY** be protected 
-using an OpenID Connect (OIDC) ID Token for authentication.
-
-The `aggr:TransformationCatalog`:
-  - **MUST** reference all supported transformations using `aggr:hasTransformation`.
-  - **MAY** reference reusable Applied Functions using `aggr:hasAppliedFunction`.
-  - **MAY** reference a supported algorithm using `aggr:hasAlgorithm`.
-  - **MAY** reference a supported mapping using `aggr:hasMapping`.
-  - **MUST** reference all resources not hosted by the Aggregator Server using `rdfs:seeAlso`.
-
-<div class="example">
-```turtle
-@base <http://aggregator.example.org/transformations#> .
-@prefix aggr: <https://w3id.org/aggregator#> .
-@prefix dcat: <http://www.w3.org/ns/dcat#> .
-@prefix dct: <http://purl.org/dc/terms/> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix fno: <https://w3id.org/function/ontology#> .
-@prefix fnoc: <https://fno.io/vocabulary/composition/0.1.0/> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-<> a aggr:TransformationCatalog ;
-    dct:title "Aggregator transformations" ;
-    aggr:hasTransformation <StaticSourcesQueryView> ;
-    aggr:hasTransformation <DynamicSourcesQueryView> ;
-    aggr:hasAppliedFunction <StaticSourcesQueryViewTemplate> ;
-    aggr:hasTransformation <http://example.org/external/ExternalFunction> ;
-    rdfs:seeAlso <http://example.org/external/ExternalFunction> .
-
-
-<StaticSourcesQueryView>
-    a                   fno:Function ;
-    dct:description     "Performs a query over a list of static sources and materializes results as a SPARQL endpoint"^^xsd:string ;
-    fno:expects         ( <StaticSources> <Query> ) ;
-    fno:returns         ( <Result> ) .
-
-<DynamicSourcesQueryView>
-    a                   fno:Function ;
-    dct:description     "Performs a query over a list of fetched sources and materializes results as a SPARQL endpoint"^^xsd:string ;
-    fno:expects         ( <SourcesEndpoint> <Query> ) ;
-    fno:returns         ( <Result> ) .
-
-<StaticSources>
-    a               fno:Parameter ;
-    fno:predicate   <sources> ;
-    fno:type        xsd:anyURI ;
-    fno:required    "true"^^xsd:boolean .
-
-<SourcesEndpoint>
-    a             fno:Parameter ;
-    fno:predicate <sources> ;
-    fno:type      xsd:anyURI ;
-    dct:format    <https://www.iana.org/assignments/media-types/text/plain> ;
-    fno:required  "true"^^xsd:boolean .
-
-<Query>
-    a               fno:Parameter ;
-    fno:predicate   <query> ;
-    fno:type        xsd:string ;
-    dct:conformsTo  <https://www.w3.org/TR/2013/REC-sparql11-query-20130321/> ;
-    fno:required    "true"^^xsd:boolean .
-
-<Result>
-    a               fno:Output ;
-    fno:type        dcat:Dataset ;
-    fno:predicate   <result> .
-
-<StaticSourcesQueryViewTemplate>
-    a               fno:AppliedFunction ;
-    fnoc:applies    <StaticSourcesQueryView> ;
-    fnoc:parameterBindings (
-      [
-        fnoc:boundParameter <StaticSources> ;
-        fnoc:boundToTerm <https://example.org/default-sources.txt>
-      ]
-    ) .
-```
-</div>
+The Transformation Catalog is an RDF document whose base resource, identified by the document's
+own retrieval URL, **MUST** be described as an `aggr:TransformationCatalog` ([[#data-model-tf-catalog]]). 
+Resources referenced by the Transformation Catalog **MAY** either be included directly in the RDF document or 
+hosted by the Aggregator Server in separate documents.
+ 
+Aggregator servers **MUST** publish this catalog, at any deployment-specific URL of their choosing using the `GET` method. 
+The URL **MUST** be advertised in the [[#server-description]] via the `transformation_catalog` field. 
+The catalog **SHOULD** support HTTP content negotiation, allowing clients to request different RDF serializations 
+(e.g., Turtle, JSON-LD). 
 
 A transformation **MAY** be linked to an `fnoc:Composition` using `fnoc:composition`. This **MAY** be done
 solely to describe the internal structure of a transformation. In this case, the composition serves as descriptive metadata 
@@ -201,45 +124,44 @@ The following example describes a pipeline that:
     
 <RMLQueryPipeline>
   a fno:Function ;
-  fno:expects ( <Mapping> <Query> ) ;
-  fno:returns ( <Result> ) ;
+  fno:expects ( <RMLMapping> <QueryString> ) ;
+  fno:returns ( <ViewOutput> ) ;
   fno:composition [
     fnoc:composedOf [
       fnoc:mapFrom [
         fnoc:constituentFunction <RMLQueryPipeline> ;
-        fnoc:functionParameter <Mapping> .
+        fnoc:functionParameter <RMLMapping> .
       ] ;
       fnoc:mapTo [
         fnoc:constituentFunction <RMLMapper> ;
-        fnoc:functionParameter <Mapping> .
+        fnoc:functionParameter <RMLMapping> .
       ] .
     ],[
       fnoc:mapFrom [
         fnoc:constituentFunction <RMLQueryPipeline> ;
-        fnoc:functionParameter <Query> .
+        fnoc:functionParameter <QueryString> .
       ] ;
       fnoc:mapTo [
         fnoc:constituentFunction <QueryView> ;
-        fnoc:functionParameter <Query> .
+        fnoc:functionParameter <QueryString> .
       ] .
     ],[
       fnoc:mapFrom [
         fnoc:constituentFunction <RMLMapper> ;
-        fnoc:functionParameter <Result> .
+        fnoc:functionParameter <KGOutput> .
       ] ;
       fnoc:mapTo [
         fnoc:constituentFunction <QueryView> ;
-        fnoc:functionParameter <Sources> ;
-        fnoc:mappingStrategy fnoc:append .
+        fnoc:functionParameter <QuerySource> ;
       ] .
     ],[
       fnoc:mapFrom [
         fnoc:constituentFunction <QueryView> ;
-        fnoc:functionOutput <Result> .
+        fnoc:functionOutput <ViewOutput> .
       ] ;
       fnoc:mapTo [
         fnoc:constituentFunction <RMLQueryPipeline> ;
-        fnoc:functionParameter <Result> .
+        fnoc:functionParameter <ViewOutput> .
       ] .
     ] .
   ] .
