@@ -2046,7 +2046,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p data-fill-with="logo"></p>
    <h1 class="no-ref p-name" id="title">Aggregator Specification</h1>
    <h2 class="heading no-num no-ref no-toc settled" id="profile-and-date"><span class="content">Living Document,
-    <time class="dt-updated" datetime="2026-07-09">9 July 2026</time></span></h2>
+    <time class="dt-updated" datetime="2026-07-29">29 July 2026</time></span></h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>Previous Versions:
@@ -2064,7 +2064,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p class="copyright" data-fill-with="copyright"><a href="http://creativecommons.org/publicdomain/zero/1.0/" rel="license"><img alt="CC0" height="15" src="https://licensebuttons.net/p/zero/1.0/80x15.png" width="80"></a>
 To the extent possible under law, the editors have waived all copyright
 and related or neighboring rights to this work.
-In addition, as of 9 July 2026,
+In addition, as of 29 July 2026,
 the editors have made this specification available under the
 <a href="https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0" rel="license">Open Web Foundation Agreement Version 1.0</a>,
 which is available at https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0.
@@ -3112,6 +3112,9 @@ class in the Aggregator vocabulary (<a href="#vocabulary">§ 10 Vocabulary</a>
      <p><strong>aggregator</strong> (string, <strong>OPTIONAL</strong>): When present, the request targets an existing Aggregator Instance and the server
 <strong>MUST</strong> replace its stored access token and refresh token with a new set obtained from the Identity Provider (IdP). 
 This is not a refresh-token grant; it is a full re-authentication to obtain a fresh access token and refresh token.</p>
+    <li data-md>
+     <p><strong>authorization_server</strong> (string, <strong>OPTIONAL</strong>): The URL of the UMA Authorization Server that governs access to
+resources exposed by the Aggregator.</p>
    </ul>
    <p>Depending on <code>management_flow</code>, additional members are defined:</p>
    <ul>
@@ -3122,8 +3125,8 @@ This is not a refresh-token grant; it is a full re-authentication to obtain a fr
        <p>No additional members are required.</p>
      </ul>
      <p>In this flow the Aggregator Instance has no identity and all requests to upstream resource servers will be
-unauthenticated. All hosted resources <strong>MUST</strong> be public or accessible without authentication. In this flow the 
-management POST request MIGHT not require authentication, depending on the deployment’s policy.</p>
+unauthenticated. In this flow the management POST request MIGHT not require authentication, depending on the 
+deployment’s policy.</p>
     <li data-md>
      <p><strong>management_flow: "provision"</strong></p>
      <ul>
@@ -3140,9 +3143,6 @@ bootstraps PKCE <a data-link-type="biblio" href="#biblio-rfc7636" title="Proof K
      <ul>
       <li data-md>
        <p><strong>management_flow</strong> (string, <strong>REQUIRED</strong>): <code>"authorization_code"</code>.</p>
-      <li data-md>
-       <p><strong>authorization_server</strong> (string, <strong>REQUIRED</strong>): The URL of the UMA Authorization Server that governs access to
-resources exposed by the Aggregator.</p>
      </ul>
      <p>The server <strong>MUST</strong> respond with <code>201 Created</code> and a JSON object containing:</p>
      <ul>
@@ -3190,9 +3190,6 @@ initiates device authorization flow and the request body <strong>MUST</strong> i
      <ul>
       <li data-md>
        <p><strong>management_flow</strong> (string, <strong>REQUIRED</strong>): <code>"device_code"</code>.</p>
-      <li data-md>
-       <p><strong>authorization_server</strong> (string, <strong>REQUIRED</strong>): The URL of the UMA Authorization Server that governs access to
-resources exposed by the Aggregator.</p>
      </ul>
      <p>The server <strong>MUST</strong> determine the IdP from the <code>IDP_client_token</code> in the authorization header (for example,
 via the <code>iss</code> claim and discovery), request device authorization at the IdP, securely store the returned 
