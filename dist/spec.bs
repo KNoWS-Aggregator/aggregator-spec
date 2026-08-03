@@ -2154,7 +2154,7 @@ Service Provenance {#service-provenance}
 
 This section describes how an Aggregator **SHOULD** store, expose, and maintain provenance metadata of service outputs. 
 An Aggregator is not required to manage provenance data. However, if it does, it **MUST** conform to this specification. 
-A service’s `aggr:ProvenanceLog` **MUST** reference **AT LEAST** the most recent `fno:Execution` 
+A service’s `aggr:ProvenanceLog` **MUST** reference the most recent `prov:Activity`
 ([[#data-model-service-execution]]).
 
 Aggregators **MAY** publish a services' Provenance Log as an RDF Document whose base resource, identified by the document's
@@ -2534,7 +2534,7 @@ Links an `aggr:ProvenanceLog` to an activity it includes.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
 **domain:** [aggr:ProvenanceLog](https://w3id.org/aggregator#ProvenanceLog)<br>
-**range:** [fno:Execution](https://w3id.org/function/spec/#Execution)
+**range:** [prov:Activity](https://www.w3.org/ns/prov#Activity)
 
 ### aggr:managementEndpoint ### {#managementEndpoint}
 Links an `aggr:AggregatorServer` to its management endpoint.

@@ -2046,7 +2046,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p data-fill-with="logo"></p>
    <h1 class="no-ref p-name" id="title">Aggregator Specification</h1>
    <h2 class="heading no-num no-ref no-toc settled" id="profile-and-date"><span class="content">Living Document,
-    <time class="dt-updated" datetime="2026-07-29">29 July 2026</time></span></h2>
+    <time class="dt-updated" datetime="2026-08-03">3 August 2026</time></span></h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>Previous Versions:
@@ -2064,7 +2064,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p class="copyright" data-fill-with="copyright"><a href="http://creativecommons.org/publicdomain/zero/1.0/" rel="license"><img alt="CC0" height="15" src="https://licensebuttons.net/p/zero/1.0/80x15.png" width="80"></a>
 To the extent possible under law, the editors have waived all copyright
 and related or neighboring rights to this work.
-In addition, as of 29 July 2026,
+In addition, as of 3 August 2026,
 the editors have made this specification available under the
 <a href="https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0" rel="license">Open Web Foundation Agreement Version 1.0</a>,
 which is available at https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0.
@@ -4363,7 +4363,7 @@ interpreted as the dataset.</p>
    <h3 class="heading settled" data-level="9.3" id="service-provenance"><span class="secno">9.3. </span><span class="content">Service Provenance</span><a class="self-link" href="#service-provenance"></a></h3>
    <p>This section describes how an Aggregator <strong>SHOULD</strong> store, expose, and maintain provenance metadata of service outputs.
 An Aggregator is not required to manage provenance data. However, if it does, it <strong>MUST</strong> conform to this specification. 
-A service’s <code>aggr:ProvenanceLog</code> <strong>MUST</strong> reference <strong>AT LEAST</strong> the most recent <code>fno:Execution</code> 
+A service’s <code>aggr:ProvenanceLog</code> <strong>MUST</strong> reference the most recent <code>prov:Activity</code>
 (<a href="#data-model-service-execution">§ 4.5 Execution</a>).</p>
    <p>Aggregators <strong>MAY</strong> publish a services' Provenance Log as an RDF Document whose base resource, identified by the document’s
 own retrieval URL, <strong>MUST</strong> be described as an <code>aggr:ProvenanceLog</code> (<a href="#data-model-provenance-log">§ 4.6 Provenance Log</a>). Aggregators <strong>MUST</strong> 
@@ -4766,7 +4766,7 @@ Links an <code>aggr:ProvenanceLog</code> to an activity it includes.
 
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#ProvenanceLog">aggr:ProvenanceLog</a><br>
-<strong>range:</strong> <a href="https://w3id.org/function/spec/#Execution">fno:Execution</a></p>
+<strong>range:</strong> <a href="https://www.w3.org/ns/prov#Activity">prov:Activity</a></p>
    <h4 class="heading settled" data-level="10.2.22" id="managementEndpoint"><span class="secno">10.2.22. </span><span class="content">aggr:managementEndpoint</span><a class="self-link" href="#managementEndpoint"></a></h4>
    
 Links an <code>aggr:AggregatorServer</code> to its management endpoint.
