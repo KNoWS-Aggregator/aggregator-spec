@@ -217,7 +217,7 @@ Links an `aggr:ProvenanceLog` to an activity it includes.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
 **domain:** [aggr:ProvenanceLog](https://w3id.org/aggregator#ProvenanceLog)<br>
-**range:** [prov:Activity](https://www.w3.org/TR/prov-o/#Activity)
+**range:** [prov:Activity](https://www.w3.org/ns/prov#Activity)
 
 ### aggr:managementEndpoint ### {#managementEndpoint}
 Links an `aggr:AggregatorServer` to its management endpoint.

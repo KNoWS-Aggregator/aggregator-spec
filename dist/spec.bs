@@ -628,6 +628,8 @@ form fields with the same member names. The request body **MUST** include the fo
 - **aggregator** (string, **OPTIONAL**): When present, the request targets an existing Aggregator Instance and the server 
     **MUST** replace its stored access token and refresh token with a new set obtained from the Identity Provider (IdP). 
     This is not a refresh-token grant; it is a full re-authentication to obtain a fresh access token and refresh token.
+- **authorization_server** (string, **OPTIONAL**): The URL of the UMA Authorization Server that governs access to
+    resources exposed by the Aggregator.
 
 Depending on `management_flow`, additional members are defined:
 
@@ -635,8 +637,8 @@ Depending on `management_flow`, additional members are defined:
     - No additional members are required.
 
     In this flow the Aggregator Instance has no identity and all requests to upstream resource servers will be 
-    unauthenticated. All hosted resources **MUST** be public or accessible without authentication. In this flow the 
-    management POST request MIGHT not require authentication, depending on the deployment’s policy.
+    unauthenticated. In this flow the management POST request MIGHT not require authentication, depending on the
+    deployment’s policy.
 
 - **management_flow: "provision"**
     - No additional members are required.
@@ -649,8 +651,6 @@ Depending on `management_flow`, additional members are defined:
     2.0 Authorization Code grant [[RFC6749]] (https://datatracker.ietf.org/doc/html/rfc6749). The **Start Request** 
     bootstraps PKCE [[RFC7636]], the request body **MUST** include:
         - **management_flow** (string, **REQUIRED**): `"authorization_code"`.
-        - **authorization_server** (string, **REQUIRED**): The URL of the UMA Authorization Server that governs access to
-            resources exposed by the Aggregator.
 
     The server **MUST** respond with `201 Created` and a JSON object containing:
         - **aggregator_client_id** (string, **REQUIRED**): The Client ID Document of the aggregator.
@@ -687,8 +687,6 @@ Depending on `management_flow`, additional members are defined:
     to authenticate an Aggregator Instance where the `authorization_code` flow is not practical. The **Start Request** 
     initiates device authorization flow and the request body **MUST** include:
     - **management_flow** (string, **REQUIRED**): `"device_code"`.
-    - **authorization_server** (string, **REQUIRED**): The URL of the UMA Authorization Server that governs access to
-        resources exposed by the Aggregator.
 
     The server **MUST** determine the IdP from the `IDP_client_token` in the authorization header (for example,
     via the `iss` claim and discovery), request device authorization at the IdP, securely store the returned 
@@ -2003,7 +2001,7 @@ Links an `aggr:ProvenanceLog` to an activity it includes.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
 **domain:** [aggr:ProvenanceLog](https://w3id.org/aggregator#ProvenanceLog)<br>
-**range:** [prov:Activity](https://www.w3.org/TR/prov-o/#Activity)
+**range:** [prov:Activity](https://www.w3.org/ns/prov#Activity)
 
 ### aggr:managementEndpoint ### {#managementEndpoint}
 Links an `aggr:AggregatorServer` to its management endpoint.

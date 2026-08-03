@@ -2823,6 +2823,9 @@ class in the Aggregator vocabulary (<a href="#vocabulary">§ 10 Vocabulary</a>
      <p><strong>aggregator</strong> (string, <strong>OPTIONAL</strong>): When present, the request targets an existing Aggregator Instance and the server
 <strong>MUST</strong> replace its stored access token and refresh token with a new set obtained from the Identity Provider (IdP). 
 This is not a refresh-token grant; it is a full re-authentication to obtain a fresh access token and refresh token.</p>
+    <li data-md>
+     <p><strong>authorization_server</strong> (string, <strong>OPTIONAL</strong>): The URL of the UMA Authorization Server that governs access to
+resources exposed by the Aggregator.</p>
    </ul>
    <p>Depending on <code>management_flow</code>, additional members are defined:</p>
    <ul>
@@ -2833,8 +2836,8 @@ This is not a refresh-token grant; it is a full re-authentication to obtain a fr
        <p>No additional members are required.</p>
      </ul>
      <p>In this flow the Aggregator Instance has no identity and all requests to upstream resource servers will be
-unauthenticated. All hosted resources <strong>MUST</strong> be public or accessible without authentication. In this flow the 
-management POST request MIGHT not require authentication, depending on the deployment’s policy.</p>
+unauthenticated. In this flow the management POST request MIGHT not require authentication, depending on the
+deployment’s policy.</p>
     <li data-md>
      <p><strong>management_flow: "provision"</strong></p>
      <ul>
@@ -2851,9 +2854,6 @@ bootstraps PKCE <a data-link-type="biblio" href="#biblio-rfc7636" title="Proof K
      <ul>
       <li data-md>
        <p><strong>management_flow</strong> (string, <strong>REQUIRED</strong>): <code>"authorization_code"</code>.</p>
-      <li data-md>
-       <p><strong>authorization_server</strong> (string, <strong>REQUIRED</strong>): The URL of the UMA Authorization Server that governs access to
-resources exposed by the Aggregator.</p>
      </ul>
      <p>The server <strong>MUST</strong> respond with <code>201 Created</code> and a JSON object containing:</p>
      <ul>
@@ -2901,9 +2901,6 @@ initiates device authorization flow and the request body <strong>MUST</strong> i
      <ul>
       <li data-md>
        <p><strong>management_flow</strong> (string, <strong>REQUIRED</strong>): <code>"device_code"</code>.</p>
-      <li data-md>
-       <p><strong>authorization_server</strong> (string, <strong>REQUIRED</strong>): The URL of the UMA Authorization Server that governs access to
-resources exposed by the Aggregator.</p>
      </ul>
      <p>The server <strong>MUST</strong> determine the IdP from the <code>IDP_client_token</code> in the authorization header (for example,
 via the <code>iss</code> claim and discovery), request device authorization at the IdP, securely store the returned 
@@ -4202,7 +4199,7 @@ Links an <code>aggr:ProvenanceLog</code> to an activity it includes.
 
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#ProvenanceLog">aggr:ProvenanceLog</a><br>
-<strong>range:</strong> <a href="https://www.w3.org/TR/prov-o/#Activity">prov:Activity</a></p>
+<strong>range:</strong> <a href="https://www.w3.org/ns/prov#Activity">prov:Activity</a></p>
    <h4 class="heading settled" data-level="10.2.18" id="managementEndpoint"><span class="secno">10.2.18. </span><span class="content">aggr:managementEndpoint</span><a class="self-link" href="#managementEndpoint"></a></h4>
    
 Links an <code>aggr:AggregatorServer</code> to its management endpoint.
