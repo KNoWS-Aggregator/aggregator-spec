@@ -314,6 +314,11 @@ The output:
   - **MAY** use `dct:conformsTo` to further describe the kind of service produced by the deployment function. This
     specification does not prescribe the referenced description or profile.
 
+<div class="note">
+The use of `dct:conformsTo` to describe the profile of a Service is under active development and may be
+formalized in a separate specification in the future.
+</div>
+
 Additional FnO metadata **MAY** be linked to a deployment function, such as an `fno:Implementation` using an
 `fno:Mapping`, or the algorithm it implements using `fno:Algorithm` as specified by [[!FNO]].
 
