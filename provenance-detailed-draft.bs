@@ -1,0 +1,244 @@
+Provenance Draft
+================
+
+Data-model draft
+----------------
+
+Activity {#data-model-service-activity}
+---------------------------------------
+
+An Activity represents service output provenance information. Each activity:
+  - **MUST** be a `prov:Activity`.
+  - **MUST** be associated with the service using `prov:associatedWith`.
+  - **MUST** include a start time using `prov:startedAtTime`.
+  - **MAY** include an end time using `prov:endedAtTime`.
+
+The activity **MAY** provide additional metadata such as `prov:qualifiedAssociation`, or any other relevant provenance
+information. An activity **MAY** additionally be described as an `fno:Execution` when FnO accurately describes the
+service's activity, but this specification does not require that modeling choice.
+
+The generated dataset produced by an activity either *is* the logical dataset served by the
+service, or it is a distinct version of that logical dataset, depending on whether the service
+retains version history.
+
+In either case, the generated dataset:
+  - **MUST** be typed as a `dcat:Dataset`.
+  - **MUST** be typed as a `prov:Entity`.
+  - **MUST** link to the activity using `prov:wasGeneratedBy`.
+  - **SHOULD** include `prov:wasGeneratedAtTime`.
+
+If the service retains version history, the generated dataset additionally:
+  - **MUST** specify it is a version of the service dataset using `dcat:isVersionOf`.
+
+If the service retains version history, the logical dataset:
+  - **MUST** declare the latest known version using `dcat:hasCurrentVersion`.
+  - **MUST** declare other known versions using `dcat:hasVersion`.
+
+The following example shows an activity that produces a new version of a service dataset.
+
+<div class="example">
+```turtle
+@base <https://aggregator.example.org/agg1/services/sparql-query-view-service/provenance#> .
+@prefix svc: <https://aggregator.example.org/agg1/services/sparql-query-view-service#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<activity-1>
+  a prov:Activity ;
+  prov:associatedWith <https://example.org/agg1/services/sparql-query-view-service> ;
+  prov:startedAtTime "2025-01-02T12:00:00Z"^^xsd:dateTime ;
+  prov:endedAtTime "2025-01-02T12:02:00Z"^^xsd:dateTime .
+
+<dataset-1>
+  a dcat:Dataset ;
+  a prov:Entity ;
+  dcat:isVersionOf svc:dataset ;
+  prov:wasGeneratedBy <activity-1> ;
+  prov:wasGeneratedAtTime "2025-01-02T12:02:00Z"^^xsd:dateTime .
+```
+</div>
+
+With the logical dataset referencing the generated datasets.
+
+<div class="example">
+```turtle
+@base : <https://aggregator.example.org/agg1/services/sparql-query-view-service> .
+@prefix provlog: <https://aggregator.example.org/agg1/services/sparql-query-view-service/provenance#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#dataset>
+    a dcat:Dataset ;
+    dcat:distribution <#distribution-xml> ,
+     <#distribution-json> ;
+    dcat:hasCurrentVersion provlog:dataset-1 ;
+    dcat:hasVersion provlog:dataset-0 ,
+      provlog:dataset-1 .
+```
+</div>
+
+Provenance Log {#data-model-provenance-log}
+-------------------------------------------
+
+A Provenance Log consolidates service output provenance information by referencing activities.
+
+The Provenance Log:
+  - **MUST** be described as an `aggr:ProvenanceLog`.
+  - **MUST** reference one or more activities using `aggr:hasActivity`.
+
+The Service:
+  - **MUST** link its provenance log using `aggr:provenanceLog`.
+  
+
+<div class="example">
+```turtle
+@base <https://aggregator.example.org/agg1/services/sparql-query-view-service/provenance>
+@prefix aggr: <https://w3id.org/aggregator#> .
+
+<>
+  a aggr:ProvenanceLog ;
+  aggr:hasActivity :activity-0 .
+```
+</div>
+
+Service-management draft
+------------------------
+
+Service Provenance {#service-provenance}
+----------------------------------------
+
+This section describes how an Aggregator **SHOULD** store, expose, and maintain provenance metadata of service outputs. 
+An Aggregator is not required to manage provenance data. However, if it does, it **MUST** conform to this specification. 
+A service’s `aggr:ProvenanceLog` **MUST** reference **AT LEAST** the most recent `prov:Activity`
+([[#data-model-service-activity]]).
+
+Aggregators **MAY** publish a services' Provenance Log as an RDF Document whose base resource, identified by the document's
+own retrieval URL, **MUST** be described as an `aggr:ProvenanceLog` ([[#data-model-provenance-log]]). Aggregators **MUST** 
+publish this document, at any deployment-specific URL of their choosing using the `GET` method. The endpoint **MUST** 
+be advertised in the Service Description through the `aggr:provenanceLog` predicate. The endpoint **SHOULD** support HTTP 
+content negotiation, allowing clients to request different RDF serializations (e.g., Turtle, JSON-LD). The activities that
+are defined in the provenance log **MAY** be embedded in the Provenance Log document or **MAY** be hosted on separate endpoints 
+as individual RDF documents.
+
+If the Provenance Log keeps a history log of multiple executions, it **SHOULD** be subject to a retention policy 
+defining how long execution records remain included in the log. This prevents unbounded growth of the log over time 
+and ensures manageable storage and query performance. If the Provenance Log only retains the most recent execution, versioning
+**MAY** be omitted and the execution can directly reference the dataset from the Service Description.
+
+<div class="example">
+This example shows a Service Description for a service that updates its dataset on a daily basis.
+In this example, the retained executions produce new versions of the logical service dataset, so that dataset is modeled
+as a versioned dataset and references concrete dataset versions that are described in the Provenance Log.
+```turtle
+@base <https://aggregator.example/agg1/services/service1> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix freq: <http://purl.org/cld/freq/> .
+@prefix aggr: <https://w3id.org/aggregator#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#dataset>
+    a dcat:Dataset ;
+    dcat:distribution <#distribution> ;
+    dcat:hasCurrentVersion <https://aggregator.example/agg1/services/service1/provenance#dataset-1> ;
+    dcat:hasVersion
+        <https://aggregator.example/agg1/services/service1/provenance#dataset-0>,
+        <https://aggregator.example/agg1/services/service1/provenance#dataset-1> ;
+    dct:accrualPeriodicity freq:daily ;
+    dct:modified "2025-01-02T12:02:00Z"^^xsd:dateTime .
+
+<>
+    a aggr:Service ;
+    a dcat:DataService ;
+    a prov:SoftwareAgent ;
+    dcat:servesDataset <#dataset> ;
+    aggr:provenanceLog <https://aggregator.example/agg1/services/service1/provenance> ;
+    aggr:deploymentFunction <https://aggregator.example/deployments#QueryViewDeployment> .
+
+<#distribution>
+    a dcat:Distribution ;
+    dcat:accessURL <https://aggregator.example/agg1/services/service1/output> ;
+    dcat:accessService <> .
+```
+</div>
+
+<div class="example">
+The Provenance Log below illustrates two activities that each produce a new version of the logical service dataset. In this
+non-normative example, the activities are additionally modeled as `fno:Execution` resources; this is optional.
+```turtle
+@base <https://aggregator.example/agg1/services/service1/provenance> .
+@prefix aggr: <https://w3id.org/aggregator#> .
+@prefix fno: <https://w3id.org/function/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix trans: <https://aggregator.example/transformations#> .
+
+<>
+    a aggr:ProvenanceLog ;
+    aggr:hasActivity <#execution-0>, <#execution-1> .
+
+<#execution-0>
+    a fno:Execution ;
+    a prov:Activity ;
+    fno:executes trans:QueryView ;
+    trans:query "SELECT * WHERE { ?s ?p ?o }" ;
+    trans:source "http://example.org/source1" ;
+    trans:result <#dataset-0> ;
+    prov:wasAssociatedWith <https://aggregator.example/agg1/services/service1> ;
+    prov:qualifiedAssociation [
+        a prov:Association ;
+        prov:agent <https://aggregator.example/agg1/services/service1> ;
+        prov:hadPlan trans:QueryView .
+    ] ;
+    prov:used trans:QueryView ;
+    prov:startedAtTime "2025-01-01T12:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime "2025-01-01T12:02:00Z"^^xsd:dateTime .
+
+<#execution-1>
+    a fno:Execution ;
+    a prov:Activity ;
+    fno:executes transQueryView ;
+    trans:query "SELECT * WHERE { ?s ?p ?o }" ;
+    trans:source "http://example.org/source1" ;
+    trans:result <#dataset-1> ;
+    prov:wasAssociatedWith <https://aggregator.example/agg1/services/service1> ;
+    prov:qualifiedAssociation [
+        a prov:Association ;
+        prov:agent <https://aggregator.example/agg1/services/service1> ;
+        prov:hadPlan <https://aggregator.example/agg1/services/service1/transformations#QueryView> .
+    ] ;
+    prov:used <https://aggregator.example/agg1/services/service1/transformations#QueryView> ;
+    prov:invalidated <#dataset-0> ;
+    prov:startedAtTime "2025-01-02T12:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime "2025-01-02T12:02:00Z"^^xsd:dateTime .
+
+<#dataset-0>
+    a dcat:Dataset ;
+    prov:wasGeneratedBy <#execution-0> ;
+    prov:wasInvalidatedBy <#execution-1> ;
+    dcat:isVersionOf <https://aggregator.example/agg1/services/service1#dataset> .
+
+<#dataset-1>
+    a dcat:Dataset ;
+    prov:wasGeneratedBy <#execution-1> ;
+    dcat:isVersionOf <https://aggregator.example/agg1/services/service1#dataset> ;
+    dcat:previousVersion <#dataset-0> .
+```
+</div>
+
+### Continuous updates ### {#continuous-updates}
+
+For services that continuously update their data (e.g., event-driven or streaming updates) the execution **MUST** omit 
+`prov:endedAtTime`. All newly generated datasets **MUST** reference the same ongoing `prov:Activity`. Creating a new 
+`dcat:Dataset` for every minor change may lead to excessive provenance granularity and operational overhead. 
+Therefore, an Aggregator Server **MUST** determine an appropriate provenance granularity level based on its use case, 
+performance constraints, and retention policy. The server **MAY** choose, for example, to:
+- Apply time-based grouping (e.g., hourly or daily snapshots)
+- Only materialize provenance when used externally (e.g., when dataset was requested)
+
+The chosen strategy **SHOULD** be documented and consistently applied to ensure predictable provenance semantics.
+

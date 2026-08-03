@@ -1,16 +1,15 @@
 Introduction {#introduction}
 ====================
 
-This specification defines the Aggregator Protocol, an HTTP-based interface that lets a client create and manage Aggregator 
-Instances and configure Aggregator Services that execute data transformations. Transformations are described and discovered 
-using the Function Ontology (FnO) [[!FNO]]; a service is configured by referencing a transformation (a `fno:Function`) and 
-providing its parameters (using an `fno:AppliedFunction`), after which the client can retrieve the derived result from the 
-output defined by that function.
+This specification defines the Aggregator Protocol, an HTTP-based interface that lets a client create and manage Aggregator
+Instances and deploy Aggregator Services. Deployment interfaces are described using the Function Ontology (FnO) [[!FNO]];
+a service is deployed by referencing a deployment function and providing its input parameters. A deployed Service is a
+`dcat:DataService` that exposes datasets.
 
 Clients start from the Aggregator Server Description at the server base URL to discover the management endpoint, supported
-management flows, and the server’s transformation catalog ([[#aggregator-server-metadata]]). Using the management
+management flows, and the server’s deployment catalog ([[#aggregator-server-metadata]]). Using the management
 endpoint, a client creates (or manages) an Aggregator Instance ([[#aggregator-management]]) and then follows the 
-instance’s Aggregator Description to find the instance’s service collection and transformations endpoint 
+instance’s Aggregator Description to find the instance’s service collection and deployment catalog
 ([[#aggregator-description]] and [[#aggregator-service-management]]).
 
 Management operations are authenticated and authorized unless a specific management flow explicitly allows unauthenticated

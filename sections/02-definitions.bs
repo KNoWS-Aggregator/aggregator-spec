@@ -16,12 +16,12 @@ Core Roles and Components {#definitions-core}
 
 - **Aggregator Instance** (or “Aggregator”): A user- or tenant-scoped logical instance created via the management endpoint. An instance exposes an Aggregator Description and an authenticated management API for configuring services.
 
-- **Aggregator Service** (or “Service”): A configured data processing pipeline inside an Aggregator Instance. A service is 
-    represented as an FnO Implementation (`fno:Implementation`) that implements an FnO AppliedFunction (`fno:AppliedFunction`), 
-    which defines inputs and outputs (see [[#aggregator-service-management]]).
+- **Aggregator Service** (or “Service”): A deployed `dcat:DataService` and `prov:SoftwareAgent` inside an Aggregator
+    Instance. It serves one or more datasets and links to the FnO deployment function used to create it (see
+    [[#aggregator-service-management]]).
 
-- **Transformation Catalog:** A catalog that describes the FnO Functions supported by the Aggregator Server and the FnO AppliedFunctions hosted on an Aggregator 
-    Instance (see [[#server-level-transformation-catalog]] and [[#instance-level-transformation-catalog]]).
+- **Deployment Catalog:** A catalog of FnO deployment functions supported by an Aggregator Server or Aggregator
+    Instance (see [[#server-level-deployment-catalog]] and [[#instance-level-deployment-catalog]]).
 
 Identity, Authorization, and Tokens {#definitions-security}
 ----------------------------------------------------------
@@ -63,7 +63,6 @@ The following namespace prefixes are used throughout this specification and **SH
 - `aggr:` → `https://w3id.org/aggregator#`
 - `dct:` → `http://purl.org/dc/terms/`
 - `fno:` → `https://w3id.org/function/ontology#`
-- `fnoc:` → `https://fno.io/vocabulary/composition/0.1.0/`
 - `dcat:` → `http://www.w3.org/ns/dcat#`
 - `rdf:` → `http://www.w3.org/1999/02/22-rdf-syntax-ns#`
 - `rdfs:` → `http://www.w3.org/2000/01/rdf-schema#`

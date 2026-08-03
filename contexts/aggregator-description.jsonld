@@ -24,8 +24,8 @@
       "@id": "aggr:tokenExpiry",
       "@type": "xsd:dateTime"
     },
-    "transformation_catalog": {
-      "@id": "aggr:transformationCatalog",
+    "deployment_catalog": {
+      "@id": "aggr:deploymentCatalog",
       "@type": "@id"
     },
     "service_collection_endpoint": {
