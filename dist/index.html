@@ -2046,7 +2046,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p data-fill-with="logo"></p>
    <h1 class="no-ref p-name" id="title">Aggregator Specification</h1>
    <h2 class="heading no-num no-ref no-toc settled" id="profile-and-date"><span class="content">Living Document,
-    <time class="dt-updated" datetime="2026-08-03">3 August 2026</time></span></h2>
+    <time class="dt-updated" datetime="2026-08-10">10 August 2026</time></span></h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>Previous Versions:
@@ -2064,7 +2064,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p class="copyright" data-fill-with="copyright"><a href="http://creativecommons.org/publicdomain/zero/1.0/" rel="license"><img alt="CC0" height="15" src="https://licensebuttons.net/p/zero/1.0/80x15.png" width="80"></a>
 To the extent possible under law, the editors have waived all copyright
 and related or neighboring rights to this work.
-In addition, as of 3 August 2026,
+In addition, as of 10 August 2026,
 the editors have made this specification available under the
 <a href="https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0" rel="license">Open Web Foundation Agreement Version 1.0</a>,
 which is available at https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0.
@@ -2103,7 +2103,7 @@ to protected derived resources.</p>
      <a href="#data-model"><span class="secno">4</span> <span class="content">Aggregator Data Model</span></a>
      <ol class="toc">
       <li><a href="#data-model-deployment-function"><span class="secno">4.1</span> <span class="content">Deployment Function</span></a>
-      <li><a href="#data-model-deployment-catalog"><span class="secno">4.2</span> <span class="content">Deployment Catalog</span></a>
+      <li><a href="#data-model-service-catalog"><span class="secno">4.2</span> <span class="content">Service Catalog</span></a>
       <li><a href="#data-model-service"><span class="secno">4.3</span> <span class="content">Service</span></a>
       <li><a href="#data-model-service-collection"><span class="secno">4.4</span> <span class="content">Service Collection</span></a>
       <li><a href="#data-model-provenance-log"><span class="secno">4.5</span> <span class="content">Provenance Log</span></a>
@@ -2113,7 +2113,7 @@ to protected derived resources.</p>
      <ol class="toc">
       <li><a href="#server-description"><span class="secno">5.1</span> <span class="content">Aggregator Server Description</span></a>
       <li><a href="#client-id-document"><span class="secno">5.2</span> <span class="content">Client ID Document</span></a>
-      <li><a href="#server-level-deployment-catalog"><span class="secno">5.3</span> <span class="content">Server-level Deployment Catalog</span></a>
+      <li><a href="#server-level-service-catalog"><span class="secno">5.3</span> <span class="content">Server-level Service Catalog</span></a>
      </ol>
     <li>
      <a href="#aggregator-management"><span class="secno">6</span> <span class="content">Aggregator Management</span></a>
@@ -2157,7 +2157,7 @@ to protected derived resources.</p>
      <a href="#aggregator-metadata"><span class="secno">8</span> <span class="content">Aggregator Metadata</span></a>
      <ol class="toc">
       <li><a href="#aggregator-description"><span class="secno">8.1</span> <span class="content">Aggregator Description</span></a>
-      <li><a href="#instance-level-deployment-catalog"><span class="secno">8.2</span> <span class="content">Instance-level Deployment Catalog</span></a>
+      <li><a href="#instance-level-service-catalog"><span class="secno">8.2</span> <span class="content">Instance-level Service Catalog</span></a>
      </ol>
     <li>
      <a href="#aggregator-service-management"><span class="secno">9</span> <span class="content">Aggregator Service Management</span></a>
@@ -2184,7 +2184,7 @@ to protected derived resources.</p>
         <li><a href="#Service"><span class="secno">10.1.2</span> <span class="content">aggr:Service</span></a>
         <li><a href="#AggregatorServer"><span class="secno">10.1.3</span> <span class="content">aggr:AggregatorServer</span></a>
         <li><a href="#ServiceCollection"><span class="secno">10.1.4</span> <span class="content">aggr:ServiceCollection</span></a>
-        <li><a href="#DeploymentCatalog"><span class="secno">10.1.5</span> <span class="content">aggr:DeploymentCatalog</span></a>
+        <li><a href="#ServiceCatalog"><span class="secno">10.1.5</span> <span class="content">aggr:ServiceCatalog</span></a>
         <li><a href="#ProvenanceLog"><span class="secno">10.1.6</span> <span class="content">aggr:ProvenanceLog</span></a>
         <li><a href="#ServiceRequest"><span class="secno">10.1.7</span> <span class="content">aggr:ServiceRequest</span></a>
         <li><a href="#ManagementFlow"><span class="secno">10.1.8</span> <span class="content">aggr:ManagementFlow</span></a>
@@ -2218,7 +2218,7 @@ to protected derived resources.</p>
         <li><a href="#managementRequestFormatSupported"><span class="secno">10.2.20</span> <span class="content">aggr:managementRequestFormatSupported</span></a>
         <li><a href="#specVersion"><span class="secno">10.2.21</span> <span class="content">aggr:specVersion</span></a>
         <li><a href="#clientIdentifier"><span class="secno">10.2.22</span> <span class="content">aggr:clientIdentifier</span></a>
-        <li><a href="#deploymentCatalog"><span class="secno">10.2.23</span> <span class="content">aggr:deploymentCatalog</span></a>
+        <li><a href="#serviceCatalog"><span class="secno">10.2.23</span> <span class="content">aggr:serviceCatalog</span></a>
        </ol>
       <li>
        <a href="#vocabulary-claim-types"><span class="secno">10.3</span> <span class="content">Claim Types</span></a>
@@ -2244,9 +2244,9 @@ Instances and deploy Aggregator Services. Deployment interfaces are described us
 a service is deployed by referencing a deployment function and providing its input parameters. A deployed Service is a
 <code>dcat:DataService</code> that exposes datasets.</p>
    <p>Clients start from the Aggregator Server Description at the server base URL to discover the management endpoint, supported
-management flows, and the server’s deployment catalog (<a href="#aggregator-server-metadata">§ 5 Aggregator Server Metadata</a>). Using the management
+management flows, and the server’s service catalog (<a href="#aggregator-server-metadata">§ 5 Aggregator Server Metadata</a>). Using the management
 endpoint, a client creates (or manages) an Aggregator Instance (<a href="#aggregator-management">§ 6 Aggregator Management</a>) and then follows the 
-instance’s Aggregator Description to find the instance’s service collection and deployment catalog
+instance’s Aggregator Description to find the instance’s service collection and service catalog
 (<a href="#aggregator-description">§ 8.1 Aggregator Description</a> and <a href="#aggregator-service-management">§ 9 Aggregator Service Management</a>).</p>
    <p>Management operations are authenticated and authorized unless a specific management flow explicitly allows unauthenticated
 requests. This protocol integrates with OpenID Connect <a data-link-type="biblio" href="#biblio-oidc-core" title="OpenID Connect Core 1.0">[OIDC-Core]</a> for identity and uses UMA-style authorization <a data-link-type="biblio" href="#biblio-uma" title="User-Managed Access (UMA) 2.0">[UMA]</a> 
@@ -2273,8 +2273,8 @@ and manage Aggregator Instances.</p>
 Instance. It serves one or more datasets and links to the FnO deployment function used to create it (see
 <a href="#aggregator-service-management">§ 9 Aggregator Service Management</a>).</p>
     <li data-md>
-     <p><strong>Deployment Catalog:</strong> A catalog of FnO deployment functions supported by an Aggregator Server or Aggregator
-Instance (see <a href="#server-level-deployment-catalog">§ 5.3 Server-level Deployment Catalog</a> and <a href="#instance-level-deployment-catalog">§ 8.2 Instance-level Deployment Catalog</a>).</p>
+     <p><strong>Service Catalog:</strong> A catalog of FnO deployment functions supported by an Aggregator Server or Aggregator
+Instance (see <a href="#server-level-service-catalog">§ 5.3 Server-level Service Catalog</a> and <a href="#instance-level-service-catalog">§ 8.2 Instance-level Service Catalog</a>).</p>
    </ul>
    <h3 class="heading settled" data-level="2.2" id="definitions-security"><span class="secno">2.2. </span><span class="content">Identity, Authorization, and Tokens</span><a class="self-link" href="#definitions-security"></a></h3>
    <ul>
@@ -2386,7 +2386,7 @@ locations as long as the relevant metadata resources advertise the authoritative
    <ul>
     <li data-md>
      <p><strong>Server-level discovery resources:</strong> deployments <strong>MAY</strong> expose the server description (see <a href="#server-description">§ 5.1 Aggregator Server Description</a>) and
-the server-level deployment catalog (see <a href="#server-level-deployment-catalog">§ 5.3 Server-level Deployment Catalog</a>) without authentication, or <strong>MAY</strong>
+the server-level service catalog (see <a href="#server-level-service-catalog">§ 5.3 Server-level Service Catalog</a>) without authentication, or <strong>MAY</strong>
 protect them using an OpenID Connect (OIDC) ID Token. The Client ID Document (see <a href="#client-id-document">§ 5.2 Client ID Document</a>) is
 typically accessible without authentication.</p>
     <li data-md>
@@ -2490,10 +2490,10 @@ formalized in a separate specification in the future.
 </div>
    <p>Additional FnO metadata <strong>MAY</strong> be linked to a deployment function, such as an <code>fno:Implementation</code> using an
 <code>fno:Mapping</code>, or the algorithm it implements using <code>fno:Algorithm</code> as specified by <a data-link-type="biblio" href="#biblio-fno" title="Function Ontology (FnO)">[FNO]</a>.</p>
-   <div class="example" id="example-6d78a90e">
-    <a class="self-link" href="#example-6d78a90e"></a>
+   <div class="example" id="example-db63522a">
+    <a class="self-link" href="#example-db63522a"></a>
 
-<pre class="highlight language-turtle"><c- k>@base</c-> <c- g>&lt;http://aggregator.example.org/deployments#></c-> <c- p>.</c->
+<pre class="highlight language-turtle"><c- k>@base</c-> <c- g>&lt;http://aggregator.example.org/service-catalog#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>aggr:</c-> <c- g>&lt;https://w3id.org/aggregator#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>fno:</c-> <c- g>&lt;https://w3id.org/function/ontology#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>xsd:</c-> <c- g>&lt;http://www.w3.org/2001/XMLSchema#></c-> <c- p>.</c->
@@ -2526,12 +2526,12 @@ formalized in a separate specification in the future.
   <c- nn>dct</c-><c- p>:</c-><c- f>conformsTo</c->  <c- g>&lt;https://example.org/profiles/sparql-query-service></c-> <c- p>.</c->
 </pre>
    </div>
-   <h3 class="heading settled" data-level="4.2" id="data-model-deployment-catalog"><span class="secno">4.2. </span><span class="content">Deployment Catalog</span><a class="self-link" href="#data-model-deployment-catalog"></a></h3>
-   <p>A Deployment Catalog references all deployment functions made available on an Aggregator Server.</p>
-   <p>The Deployment Catalog:</p>
+   <h3 class="heading settled" data-level="4.2" id="data-model-service-catalog"><span class="secno">4.2. </span><span class="content">Service Catalog</span><a class="self-link" href="#data-model-service-catalog"></a></h3>
+   <p>A Service Catalog references all deployment functions made available on an Aggregator Server.</p>
+   <p>The Service Catalog:</p>
    <ul>
     <li data-md>
-     <p><strong>MUST</strong> be described as an <code>aggr:DeploymentCatalog</code>.</p>
+     <p><strong>MUST</strong> be described as an <code>aggr:ServiceCatalog</code>.</p>
     <li data-md>
      <p><strong>MUST</strong> reference all supported deployment functions using <code>aggr:hasDeploymentFunction</code>.</p>
     <li data-md>
@@ -2541,8 +2541,8 @@ formalized in a separate specification in the future.
     <li data-md>
      <p><strong>MUST</strong> reference all resources not hosted by the Aggregator Server using <code>rdfs:seeAlso</code>.</p>
    </ul>
-   <div class="example" id="example-ec8688b4">
-    <a class="self-link" href="#example-ec8688b4"></a>
+   <div class="example" id="example-e687b236">
+    <a class="self-link" href="#example-e687b236"></a>
 
 <pre class="highlight language-turtle"><c- k>@base</c-> <c- g>&lt;http://aggregator.example.org/deployments#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>aggr:</c-> <c- g>&lt;https://w3id.org/aggregator#></c-> <c- p>.</c->
@@ -2554,7 +2554,7 @@ formalized in a separate specification in the future.
 <c- k>@prefix</c-> <c- nn>xsd:</c-> <c- g>&lt;http://www.w3.org/2001/XMLSchema#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>foaf:</c-> <c- g>&lt;http://xmlns.com/foaf/0.1/></c->
 
-<c- g>&lt;></c-> <c- b>a</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>DeploymentCatalog</c-> <c- p>;</c->
+<c- g>&lt;></c-> <c- b>a</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>ServiceCatalog</c-> <c- p>;</c->
     <c- nn>aggr</c-><c- p>:</c-><c- f>hasDeploymentFunction</c->
       <c- g>&lt;QueryViewDeployment></c-> <c- p>,</c->
       <c- g>&lt;http://example.org/external/ExternalFunction></c-> <c- p>;</c->
@@ -2673,7 +2673,8 @@ or describe the service API using the Hydra Core Ontology (<a data-link-type="bi
    <h3 class="heading settled" data-level="4.5" id="data-model-provenance-log"><span class="secno">4.5. </span><span class="content">Provenance Log</span><a class="self-link" href="#data-model-provenance-log"></a></h3>
    <p>An Aggregator Service <strong>MAY</strong> link to an <code>aggr:ProvenanceLog</code> using <code>aggr:provenanceLog</code>.
 A Provenance Log <strong>MUST</strong> be described as an <code>aggr:ProvenanceLog</code> and <strong>MAY</strong> reference
-<code>prov:Activity</code> resources using <code>aggr:hasActivity</code>.</p>
+<code>prov:Activity</code> resources using <code>aggr:hasActivity</code>. The <code>prov:Activity</code> <strong>MUST</strong> link back to the service that 
+it is associated with using <code>prov:wasAssociatedWith</code>.</p>
    <h2 class="heading settled" data-level="5" id="aggregator-server-metadata"><span class="secno">5. </span><span class="content">Aggregator Server Metadata</span><a class="self-link" href="#aggregator-server-metadata"></a></h2>
    <p>This section describes the endpoints exposed by the Aggregator Server for discovery and metadata retrieval. Except
 for the Aggregator Server Description at the server base URL, implementations <strong>MUST</strong> expose the remaining endpoints at 
@@ -2727,14 +2728,14 @@ adheres to; in the RDF representations, this member maps to the predicate <code>
      <p>The value is a string containing the absolute URL of the Client ID Document (<a href="#client-id-document">§ 5.2 Client ID Document</a>); in
 the RDF representations, this member maps to the predicate <code>aggr:clientIdentifier</code> 
 (<a href="#clientIdentifier">§ 10.2.22 aggr:clientIdentifier</a>).</p>
-    <dt data-md><strong>deployment_catalog</strong> (REQUIRED):
+    <dt data-md><strong>service_catalog</strong> (REQUIRED):
     <dd data-md>
-     <p>The value is a string containing the absolute URL of the server-level Deployment Catalog
-(<a href="#server-level-deployment-catalog">§ 5.3 Server-level Deployment Catalog</a>); in the RDF representations, this member maps to the predicate
-<code>aggr:deploymentCatalog</code> (<a href="#deploymentCatalog">§ 10.2.23 aggr:deploymentCatalog</a>).</p>
+     <p>The value is a string containing the absolute URL of the server-level Service Catalog
+(<a href="#server-level-service-catalog">§ 5.3 Server-level Service Catalog</a>); in the RDF representations, this member maps to the predicate
+<code>aggr:serviceCatalog</code> (<a href="#serviceCatalog">§ 10.2.23 aggr:serviceCatalog</a>).</p>
    </dl>
-   <div class="example" id="example-2ed1b739">
-    <a class="self-link" href="#example-2ed1b739"></a>
+   <div class="example" id="example-17c0bb64">
+    <a class="self-link" href="#example-17c0bb64"></a>
 
 <pre class="highlight language-json"><c- p>{</c->
   <c- f>"@context"</c-><c- p>:</c-> <c- u>"https://w3id.org/aggregator/contexts/aggregator-server-description.jsonld"</c-><c- p>,</c->
@@ -2751,7 +2752,7 @@ the RDF representations, this member maps to the predicate <code>aggr:clientIden
   <c- p>],</c->
   <c- f>"version"</c-><c- p>:</c-> <c- u>"1.0.0"</c-><c- p>,</c->
   <c- f>"client_identifier"</c-><c- p>:</c-> <c- u>"https://aggregator.example/client.jsonld"</c-><c- p>,</c->
-  <c- f>"deployment_catalog"</c-><c- p>:</c-> <c- u>"https://aggregator.example/deployments"</c->
+  <c- f>"service_catalog"</c-><c- p>:</c-> <c- u>"https://aggregator.example/service-catalog"</c->
 <c- p>}</c->
 </pre>
    </div>
@@ -2762,13 +2763,13 @@ Client ID Document <strong>MUST</strong> conform to the OAuth Client ID Metadata
 aggregator, the <code>redirect_uris</code> property is <strong>OPTIONAL</strong> instead of <strong>REQUIRED</strong>, as multiple clients <strong>MAY</strong> create an Aggregator on 
 the same Aggregator Server (depending on the implementation). Adding this property allows an Aggregator Server 
 implementation to restrict which clients may create aggregators on the server.</p>
-   <h3 class="heading settled" data-level="5.3" id="server-level-deployment-catalog"><span class="secno">5.3. </span><span class="content">Server-level Deployment Catalog</span><a class="self-link" href="#server-level-deployment-catalog"></a></h3>
-   <p>The Deployment Catalog is an RDF document whose base resource, identified by the document’s
-own retrieval URL, <strong>MUST</strong> be described as an <code>aggr:DeploymentCatalog</code> (<a href="#data-model-deployment-catalog">§ 4.2 Deployment Catalog</a>).
-Resources referenced by the Deployment Catalog <strong>MAY</strong> either be included directly in the RDF document or
+   <h3 class="heading settled" data-level="5.3" id="server-level-service-catalog"><span class="secno">5.3. </span><span class="content">Server-level Service Catalog</span><a class="self-link" href="#server-level-service-catalog"></a></h3>
+   <p>The Service Catalog is an RDF document whose base resource, identified by the document’s
+own retrieval URL, <strong>MUST</strong> be described as an <code>aggr:ServiceCatalog</code> (<a href="#data-model-service-catalog">§ 4.2 Service Catalog</a>).
+Resources referenced by the Service Catalog <strong>MAY</strong> either be included directly in the RDF document or
 hosted by the Aggregator Server in separate documents.</p>
    <p>Aggregator servers <strong>MUST</strong> publish this catalog, at any deployment-specific URL of their choosing using the <code>GET</code> method.
-The URL <strong>MUST</strong> be advertised in the <a href="#server-description">§ 5.1 Aggregator Server Description</a> via the <code>deployment_catalog</code> field.
+The URL <strong>MUST</strong> be advertised in the <a href="#server-description">§ 5.1 Aggregator Server Description</a> via the <code>service_catalog</code> field.
 The catalog <strong>SHOULD</strong> support HTTP content negotiation, allowing clients to request different RDF serializations 
 (e.g., Turtle, JSON-LD).</p>
    <h2 class="heading settled" data-level="6" id="aggregator-management"><span class="secno">6. </span><span class="content">Aggregator Management</span><a class="self-link" href="#aggregator-management"></a></h2>
@@ -3676,7 +3677,7 @@ then proceeds as in the baseline client access flow from step 3.</p>
    <h2 class="heading settled" data-level="8" id="aggregator-metadata"><span class="secno">8. </span><span class="content">Aggregator Metadata</span><a class="self-link" href="#aggregator-metadata"></a></h2>
    <p>This endpoint provides metadata about the Aggregator Instance. Deployments <strong>MAY</strong> choose arbitrary paths for instance-level
 endpoints. The Aggregator Metadata representation <strong>MUST</strong> include absolute URLs for those resources (e.g., the
-<code>deployment_catalog</code> and <code>service_collection_endpoint</code> fields) so clients can discover the deployment-specific layout.</p>
+<code>service_catalog</code> and <code>service_collection_endpoint</code> fields) so clients can discover the deployment-specific layout.</p>
    <h3 class="heading settled" data-level="8.1" id="aggregator-description"><span class="secno">8.1. </span><span class="content">Aggregator Description</span><a class="self-link" href="#aggregator-description"></a></h3>
    <p>The Aggregator Metadata resource (<code>aggregator-url</code>) allows clients to retrieve the current status of their aggregator.
 This endpoint <strong>MUST</strong> be guarded by the authentication and authorization mechanisms described in the 
@@ -3709,11 +3710,11 @@ in the RDF representations, this member maps to the predicate <code>aggr:loginSt
      <p>The value is a string timestamp indicating when the aggregator’s access token will expire (recommended:
 <code>xsd:dateTime</code> lexical form, e.g., RFC 3339 <a data-link-type="biblio" href="#biblio-rfc3339" title="Date and Time on the Internet: Timestamps">[RFC3339]</a>); in the RDF representations, this member maps to
 the predicate <code>aggr:tokenExpiry</code> (<a href="#tokenExpiry">§ 10.2.3 aggr:tokenExpiry</a>).</p>
-    <dt data-md><strong>deployment_catalog</strong> (<strong>REQUIRED</strong>):
+    <dt data-md><strong>service_catalog</strong> (<strong>REQUIRED</strong>):
     <dd data-md>
-     <p>The value is a string containing the absolute URL of the instance’s Deployment Catalog
-(<a href="#instance-level-deployment-catalog">§ 8.2 Instance-level Deployment Catalog</a>); in the RDF representations, this member maps to the predicate
-<code>aggr:deploymentCatalog</code> (<a href="#deploymentCatalog">§ 10.2.23 aggr:deploymentCatalog</a>).</p>
+     <p>The value is a string containing the absolute URL of the instance’s Service Catalog
+(<a href="#instance-level-service-catalog">§ 8.2 Instance-level Service Catalog</a>); in the RDF representations, this member maps to the predicate
+<code>aggr:serviceCatalog</code> (<a href="#serviceCatalog">§ 10.2.23 aggr:serviceCatalog</a>).</p>
     <dt data-md><strong>service_collection_endpoint</strong> (<strong>REQUIRED</strong>):
     <dd data-md>
      <p>The value is a string containing the absolute URL of the instance’s Service Collection to create and fetch the Aggregator
@@ -3722,8 +3723,8 @@ Services (<a href="#service-collection-endpoint">§ 9.1 Service Collection End
    </dl>
    <p>This document <strong>MAY</strong> be the WebID of the Aggregator Instance when the <code>provision</code> flow <a href="#creation-provision">§ 6.2.1 Creation provision Flow</a> was used. In
 that case this document <strong>MUST</strong> be an RDF document that conforms to the WebID Profile specification <a data-link-type="biblio" href="#biblio-webid-profile" title="WebID Profile">[WEBID-PROFILE]</a>.</p>
-   <div class="example" id="example-8064113c">
-    <a class="self-link" href="#example-8064113c"></a>
+   <div class="example" id="example-c867d10f">
+    <a class="self-link" href="#example-c867d10f"></a>
 
 <pre class="highlight language-json"><c- p>{</c->
   <c- f>"@context"</c-><c- p>:</c-> <c- u>"https://w3id.org/aggregator/contexts/aggregator-description.jsonld"</c-><c- p>,</c->
@@ -3732,21 +3733,21 @@ that case this document <strong>MUST</strong> be an RDF document that conforms t
   <c- f>"created_at"</c-><c- p>:</c-> <c- u>"2025-12-17T17:20:00Z"</c-><c- p>,</c->
   <c- f>"login_status"</c-><c- p>:</c-> <c- kc>true</c-><c- p>,</c->
   <c- f>"token_expiry"</c-><c- p>:</c-> <c- u>"2025-12-17T18:20:00Z"</c-><c- p>,</c->
-  <c- f>"deployment_catalog"</c-><c- p>:</c-> <c- u>"https://aggregator.example/aggregators/agg-7890/deployments"</c-><c- p>,</c->
+  <c- f>"service_catalog"</c-><c- p>:</c-> <c- u>"https://aggregator.example/aggregators/agg-7890/service-catalog"</c-><c- p>,</c->
   <c- f>"service_collection_endpoint"</c-><c- p>:</c-> <c- u>"https://aggregator.example/aggregators/agg-7890/services"</c-><c- p>,</c->
   <c- f>"oidcIssuer"</c-><c- p>:</c-> <c- u>"https://issuer.example/"</c->
 <c- p>}</c->
 </pre>
    </div>
-   <h3 class="heading settled" data-level="8.2" id="instance-level-deployment-catalog"><span class="secno">8.2. </span><span class="content">Instance-level Deployment Catalog</span><a class="self-link" href="#instance-level-deployment-catalog"></a></h3>
-   <p>This endpoint is the instance-level extension of the server-level Deployment Catalog defined in
-<a href="#server-level-deployment-catalog">§ 5.3 Server-level Deployment Catalog</a>. It allows the Aggregator Server to make certain deployment functions available
+   <h3 class="heading settled" data-level="8.2" id="instance-level-service-catalog"><span class="secno">8.2. </span><span class="content">Instance-level Service Catalog</span><a class="self-link" href="#instance-level-service-catalog"></a></h3>
+   <p>This endpoint is the instance-level extension of the server-level Service Catalog defined in
+<a href="#server-level-service-catalog">§ 5.3 Server-level Service Catalog</a>. It allows the Aggregator Server to make certain deployment functions available
 only to specific Aggregator instances by curating the catalog’s contents per instance.</p>
    <p>Aggregator servers <strong>MUST</strong> publish this catalog at a deployment-specific URL of their choosing. This URL <strong>MUST</strong>
-be advertised in the <a href="#aggregator-description">§ 8.1 Aggregator Description</a> via the <code>deployment_catalog</code> field. The endpoint
-<strong>MUST</strong> follow the same content negotiation rules, and other requirements, as the server-level Deployment
-Catalog. Resources referenced by this Instance-Level Deployment Catalog <strong>MAY</strong> either be included directly in
-the RDF document or hosted by the Aggregator Server in separate documents. This Instance-Level Deployment
+be advertised in the <a href="#aggregator-description">§ 8.1 Aggregator Description</a> via the <code>service_catalog</code> field. The endpoint
+<strong>MUST</strong> follow the same content negotiation rules, and other requirements, as the server-level Service
+Catalog. Resources referenced by this Instance-Level Service Catalog <strong>MAY</strong> either be included directly in
+the RDF document or hosted by the Aggregator Server in separate documents. This Instance-Level Service
 Catalog, along with each resource referenced by it, <strong>MUST</strong> be protected using the <a href="#aggregator-security-model">§ 7 Aggregator Security Model (Authentication &amp; Authorization)</a>.</p>
    <h2 class="heading settled" data-level="9" id="aggregator-service-management"><span class="secno">9. </span><span class="content">Aggregator Service Management</span><a class="self-link" href="#aggregator-service-management"></a></h2>
    <p>This section describes how users manage services deployed on an aggregator.</p>
@@ -3998,9 +3999,9 @@ Describes the service collection resource (e.g., <code>/services</code>).
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_class">rdfs:Class</a><br>
 <strong>subClassOf:</strong> <a href="https://schema.org/Collection">schema:Collection</a>,
 <a href="https://www.hydra-cg.com/spec/latest/core/#collections">hydra:Collection</a></p>
-   <h4 class="heading settled" data-level="10.1.5" id="DeploymentCatalog"><span class="secno">10.1.5. </span><span class="content">aggr:DeploymentCatalog</span><a class="self-link" href="#DeploymentCatalog"></a></h4>
+   <h4 class="heading settled" data-level="10.1.5" id="ServiceCatalog"><span class="secno">10.1.5. </span><span class="content">aggr:ServiceCatalog</span><a class="self-link" href="#ServiceCatalog"></a></h4>
    
-Describes a deployment catalog resource that lists the deployment functions supported by an Aggregator Server
+Describes a service catalog resource that lists the deployment functions supported by an Aggregator Server
 (and optionally instance-specific deployment functions).
 
 
@@ -4103,27 +4104,27 @@ Links an <code>aggr:ServiceCollection</code> to the <code>aggr:Service</code> in
 <strong>range:</strong> <a href="https://w3id.org/aggregator#Service">aggr:Service</a></p>
    <h4 class="heading settled" data-level="10.2.6" id="hasDeploymentFunction"><span class="secno">10.2.6. </span><span class="content">aggr:hasDeploymentFunction</span><a class="self-link" href="#hasDeploymentFunction"></a></h4>
    
-Links an <code>aggr:DeploymentCatalog</code> to a supported <code>fno:Function</code> that deploys one or more Aggregator Services.
+Links an <code>aggr:ServiceCatalog</code> to a supported <code>fno:Function</code> that deploys one or more Aggregator Services.
 
 
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
-<strong>domain:</strong> <a href="https://w3id.org/aggregator#DeploymentCatalog">aggr:DeploymentCatalog</a><br>
+<strong>domain:</strong> <a href="https://w3id.org/aggregator#ServiceCatalog">aggr:ServiceCatalog</a><br>
 <strong>range:</strong> <a href="https://w3id.org/function/spec/#Function">fno:Function</a></p>
    <h4 class="heading settled" data-level="10.2.7" id="hasAlgorithm"><span class="secno">10.2.7. </span><span class="content">aggr:hasAlgorithm</span><a class="self-link" href="#hasAlgorithm"></a></h4>
    
-Links an <code>aggr:DeploymentCatalog</code> to an algorithm it supports.
+Links an <code>aggr:ServiceCatalog</code> to an algorithm it supports.
 
 
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
-<strong>domain:</strong> <a href="https://w3id.org/aggregator#DeploymentCatalog">aggr:DeploymentCatalog</a><br>
+<strong>domain:</strong> <a href="https://w3id.org/aggregator#ServiceCatalog">aggr:ServiceCatalog</a><br>
 <strong>range:</strong> <a href="https://w3id.org/function/spec/#Algorithm">fno:Algorithm</a></p>
    <h4 class="heading settled" data-level="10.2.8" id="hasMapping"><span class="secno">10.2.8. </span><span class="content">aggr:hasMapping</span><a class="self-link" href="#hasMapping"></a></h4>
    
-Links an <code>aggr:DeploymentCatalog</code> to a mapping it supports.
+Links an <code>aggr:ServiceCatalog</code> to a mapping it supports.
 
 
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
-<strong>domain:</strong> <a href="https://w3id.org/aggregator#DeploymentCatalog">aggr:DeploymentCatalog</a><br>
+<strong>domain:</strong> <a href="https://w3id.org/aggregator#ServiceCatalog">aggr:ServiceCatalog</a><br>
 <strong>range:</strong> <a href="https://w3id.org/function/spec/#Mapping">fno:Mapping</a></p>
    <h4 class="heading settled" data-level="10.2.9" id="status"><span class="secno">10.2.9. </span><span class="content">aggr:status</span><a class="self-link" href="#status"></a></h4>
    
@@ -4244,15 +4245,15 @@ Links an <code>aggr:AggregatorServer</code> to its Client ID Document.
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#AggregatorServer">aggr:AggregatorServer</a><br>
 <strong>range:</strong> <a href="https://www.w3.org/TR/xmlschema11-2/#anyURI">xsd:anyURI</a></p>
-   <h4 class="heading settled" data-level="10.2.23" id="deploymentCatalog"><span class="secno">10.2.23. </span><span class="content">aggr:deploymentCatalog</span><a class="self-link" href="#deploymentCatalog"></a></h4>
+   <h4 class="heading settled" data-level="10.2.23" id="serviceCatalog"><span class="secno">10.2.23. </span><span class="content">aggr:serviceCatalog</span><a class="self-link" href="#serviceCatalog"></a></h4>
    
-References the deployment catalog of an <code>aggr:Aggregator</code> (its instance-level deployment catalog) or an
-<code>aggr:AggregatorServer</code> (its server-level deployment catalog).
+References the service catalog of an <code>aggr:Aggregator</code> (its instance-level service catalog) or an
+<code>aggr:AggregatorServer</code> (its server-level service catalog).
 
 
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_property">rdf:Property</a><br>
 <strong>domain:</strong> <a href="https://w3id.org/aggregator#Aggregator">aggr:Aggregator</a>, <a href="https://w3id.org/aggregator#AggregatorServer">aggr:AggregatorServer</a><br>
-<strong>range:</strong> <a href="https://w3id.org/aggregator#DeploymentCatalog">aggr:DeploymentCatalog</a></p>
+<strong>range:</strong> <a href="https://w3id.org/aggregator#ServiceCatalog">aggr:ServiceCatalog</a></p>
    <h3 class="heading settled" data-level="10.3" id="vocabulary-claim-types"><span class="secno">10.3. </span><span class="content">Claim Types</span><a class="self-link" href="#vocabulary-claim-types"></a></h3>
    <h4 class="heading settled" data-level="10.3.1" id="transformation-description"><span class="secno">10.3.1. </span><span class="content">aggr:transformation-description</span><a class="self-link" href="#transformation-description"></a></h4>
    
@@ -4261,7 +4262,7 @@ Identifier for the UMA <code>claim_type</code> used to request or provide a tran
 
    <p><strong>type:</strong> <a href="https://www.w3.org/TR/rdf-schema/#ch_resource">rdfs:Resource</a></p>
    <p>Claim tokens of this type <strong>MUST</strong> be RDF descriptions of the intended transformation (for example an <code>fno:Execution</code> or a
-reference to a deployment catalog entry). Acceptable <code>claim_token_format</code> values are URIs identifying RDF
+reference to a service catalog entry). Acceptable <code>claim_token_format</code> values are URIs identifying RDF
 serializations (such as <code>http://www.w3.org/ns/formats/Turtle</code> and <code>http://www.w3.org/ns/formats/JSON-LD</code>).</p>
    <h4 class="heading settled" data-level="10.3.2" id="derivation-access"><span class="secno">10.3.2. </span><span class="content">aggr:derivation-access</span><a class="self-link" href="#derivation-access"></a></h4>
    

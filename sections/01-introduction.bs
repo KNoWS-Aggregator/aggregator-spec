@@ -7,9 +7,9 @@ a service is deployed by referencing a deployment function and providing its inp
 `dcat:DataService` that exposes datasets.
 
 Clients start from the Aggregator Server Description at the server base URL to discover the management endpoint, supported
-management flows, and the server’s deployment catalog ([[#aggregator-server-metadata]]). Using the management
+management flows, and the server's service catalog ([[#aggregator-server-metadata]]). Using the management
 endpoint, a client creates (or manages) an Aggregator Instance ([[#aggregator-management]]) and then follows the 
-instance’s Aggregator Description to find the instance’s service collection and deployment catalog
+instance's Aggregator Description to find the instance's service collection and service catalog
 ([[#aggregator-description]] and [[#aggregator-service-management]]).
 
 Management operations are authenticated and authorized unless a specific management flow explicitly allows unauthenticated

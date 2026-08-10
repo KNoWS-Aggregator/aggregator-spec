@@ -3,7 +3,7 @@ Aggregator Metadata {#aggregator-metadata}
 
 This endpoint provides metadata about the Aggregator Instance. Deployments **MAY** choose arbitrary paths for instance-level 
 endpoints. The Aggregator Metadata representation **MUST** include absolute URLs for those resources (e.g., the
-`deployment_catalog` and `service_collection_endpoint` fields) so clients can discover the deployment-specific layout.
+`service_catalog` and `service_collection_endpoint` fields) so clients can discover the deployment-specific layout.
 
 Aggregator Description {#aggregator-description}
 ----------------------------------------------------------
@@ -36,10 +36,10 @@ that the described resource has RDF type `aggr:Aggregator` ([[#Aggregator]]) (e.
 :: The value is a string timestamp indicating when the aggregator's access token will expire (recommended:
     `xsd:dateTime` lexical form, e.g., RFC 3339 [[RFC3339]]); in the RDF representations, this member maps to
     the predicate `aggr:tokenExpiry` ([[#tokenExpiry]]).
-: **deployment_catalog** (**REQUIRED**):
-:: The value is a string containing the absolute URL of the instance’s Deployment Catalog
-    ([[#instance-level-deployment-catalog]]); in the RDF representations, this member maps to the predicate
-    `aggr:deploymentCatalog` ([[#deploymentCatalog]]).
+: **service_catalog** (**REQUIRED**):
+:: The value is a string containing the absolute URL of the instance’s Service Catalog
+    ([[#instance-level-service-catalog]]); in the RDF representations, this member maps to the predicate
+    `aggr:serviceCatalog` ([[#serviceCatalog]]).
 : **service_collection_endpoint** (**REQUIRED**):
 :: The value is a string containing the absolute URL of the instance’s Service Collection to create and fetch the Aggregator 
     Services ([[#service-collection-endpoint]]); in the RDF representations, this member maps to the predicate
@@ -57,23 +57,23 @@ that case this document **MUST** be an RDF document that conforms to the WebID P
   "created_at": "2025-12-17T17:20:00Z",
   "login_status": true,
   "token_expiry": "2025-12-17T18:20:00Z",
-  "deployment_catalog": "https://aggregator.example/aggregators/agg-7890/deployments",
+  "service_catalog": "https://aggregator.example/aggregators/agg-7890/service-catalog",
   "service_collection_endpoint": "https://aggregator.example/aggregators/agg-7890/services",
   "oidcIssuer": "https://issuer.example/"
 }
 ```
 </div>
 
-Instance-level Deployment Catalog {#instance-level-deployment-catalog}
+Instance-level Service Catalog {#instance-level-service-catalog}
 ---------------------------------------------------------------------
 
-This endpoint is the instance-level extension of the server-level Deployment Catalog defined in
-[[#server-level-deployment-catalog]]. It allows the Aggregator Server to make certain deployment functions available
+This endpoint is the instance-level extension of the server-level Service Catalog defined in
+[[#server-level-service-catalog]]. It allows the Aggregator Server to make certain deployment functions available
 only to specific Aggregator instances by curating the catalog's contents per instance.
  
 Aggregator servers **MUST** publish this catalog at a deployment-specific URL of their choosing. This URL **MUST**
-be advertised in the [[#aggregator-description]] via the `deployment_catalog` field. The endpoint
-**MUST** follow the same content negotiation rules, and other requirements, as the server-level Deployment
-Catalog. Resources referenced by this Instance-Level Deployment Catalog **MAY** either be included directly in
-the RDF document or hosted by the Aggregator Server in separate documents. This Instance-Level Deployment
+be advertised in the [[#aggregator-description]] via the `service_catalog` field. The endpoint
+**MUST** follow the same content negotiation rules, and other requirements, as the server-level Service
+Catalog. Resources referenced by this Instance-Level Service Catalog **MAY** either be included directly in
+the RDF document or hosted by the Aggregator Server in separate documents. This Instance-Level Service
 Catalog, along with each resource referenced by it, **MUST** be protected using the [[#aggregator-security-model]].

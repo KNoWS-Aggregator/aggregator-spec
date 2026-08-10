@@ -45,10 +45,10 @@ in Turtle). Clients **MAY** rely on this type statement when consuming semantic 
 :: The value is a string containing the absolute URL of the Client ID Document ([[#client-id-document]]); in 
     the RDF representations, this member maps to the predicate `aggr:clientIdentifier` 
     ([[#clientIdentifier]]).
-: **deployment_catalog** (REQUIRED):
-:: The value is a string containing the absolute URL of the server-level Deployment Catalog
-    ([[#server-level-deployment-catalog]]); in the RDF representations, this member maps to the predicate
-    `aggr:deploymentCatalog` ([[#deploymentCatalog]]).
+: **service_catalog** (REQUIRED):
+:: The value is a string containing the absolute URL of the server-level Service Catalog
+    ([[#server-level-service-catalog]]); in the RDF representations, this member maps to the predicate
+    `aggr:serviceCatalog` ([[#serviceCatalog]]).
 
 <div class="example">
 ```json
@@ -67,7 +67,7 @@ in Turtle). Clients **MAY** rely on this type statement when consuming semantic 
   ],
   "version": "1.0.0",
   "client_identifier": "https://aggregator.example/client.jsonld",
-  "deployment_catalog": "https://aggregator.example/deployments"
+  "service_catalog": "https://aggregator.example/service-catalog"
 }
 ```
 </div>
@@ -83,15 +83,15 @@ aggregator, the `redirect_uris` property is **OPTIONAL** instead of **REQUIRED**
 the same Aggregator Server (depending on the implementation). Adding this property allows an Aggregator Server 
 implementation to restrict which clients may create aggregators on the server.
 
-Server-level Deployment Catalog {#server-level-deployment-catalog}
+Server-level Service Catalog {#server-level-service-catalog}
 ------------------------------------------------------------------
 
-The Deployment Catalog is an RDF document whose base resource, identified by the document's
-own retrieval URL, **MUST** be described as an `aggr:DeploymentCatalog` ([[#data-model-deployment-catalog]]).
-Resources referenced by the Deployment Catalog **MAY** either be included directly in the RDF document or
+The Service Catalog is an RDF document whose base resource, identified by the document's
+own retrieval URL, **MUST** be described as an `aggr:ServiceCatalog` ([[#data-model-service-catalog]]).
+Resources referenced by the Service Catalog **MAY** either be included directly in the RDF document or
 hosted by the Aggregator Server in separate documents.
  
 Aggregator servers **MUST** publish this catalog, at any deployment-specific URL of their choosing using the `GET` method. 
-The URL **MUST** be advertised in the [[#server-description]] via the `deployment_catalog` field.
+The URL **MUST** be advertised in the [[#server-description]] via the `service_catalog` field.
 The catalog **SHOULD** support HTTP content negotiation, allowing clients to request different RDF serializations 
 (e.g., Turtle, JSON-LD). 

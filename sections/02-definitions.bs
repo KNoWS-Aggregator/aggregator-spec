@@ -20,8 +20,8 @@ Core Roles and Components {#definitions-core}
     Instance. It serves one or more datasets and links to the FnO deployment function used to create it (see
     [[#aggregator-service-management]]).
 
-- **Deployment Catalog:** A catalog of FnO deployment functions supported by an Aggregator Server or Aggregator
-    Instance (see [[#server-level-deployment-catalog]] and [[#instance-level-deployment-catalog]]).
+- **Service Catalog:** A catalog of FnO deployment functions supported by an Aggregator Server or Aggregator
+    Instance (see [[#server-level-service-catalog]] and [[#instance-level-service-catalog]]).
 
 Identity, Authorization, and Tokens {#definitions-security}
 ----------------------------------------------------------

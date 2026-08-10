@@ -55,7 +55,7 @@ Additional FnO metadata **MAY** be linked to a deployment function, such as an `
 
 <div class="example">
 ```turtle
-@base <http://aggregator.example.org/deployments#> .
+@base <http://aggregator.example.org/service-catalog#> .
 @prefix aggr: <https://w3id.org/aggregator#> .
 @prefix fno: <https://w3id.org/function/ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -89,13 +89,13 @@ Additional FnO metadata **MAY** be linked to a deployment function, such as an `
 ```
 </div>
 
-Deployment Catalog {#data-model-deployment-catalog}
+Service Catalog {#data-model-service-catalog}
 ---------------------------------------------------
 
-A Deployment Catalog references all deployment functions made available on an Aggregator Server.
+A Service Catalog references all deployment functions made available on an Aggregator Server.
 
-The Deployment Catalog:
-  - **MUST** be described as an `aggr:DeploymentCatalog`.
+The Service Catalog:
+  - **MUST** be described as an `aggr:ServiceCatalog`.
   - **MUST** reference all supported deployment functions using `aggr:hasDeploymentFunction`.
   - **MAY** reference a supported algorithm using `aggr:hasAlgorithm`.
   - **MAY** reference a supported mapping using `aggr:hasMapping`.
@@ -113,7 +113,7 @@ The Deployment Catalog:
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/>
 
-<> a aggr:DeploymentCatalog ;
+<> a aggr:ServiceCatalog ;
     aggr:hasDeploymentFunction
       <QueryViewDeployment> ,
       <http://example.org/external/ExternalFunction> ;
@@ -219,4 +219,5 @@ Provenance Log {#data-model-provenance-log}
 
 An Aggregator Service **MAY** link to an `aggr:ProvenanceLog` using `aggr:provenanceLog`.
 A Provenance Log **MUST** be described as an `aggr:ProvenanceLog` and **MAY** reference
-`prov:Activity` resources using `aggr:hasActivity`.
+`prov:Activity` resources using `aggr:hasActivity`. The `prov:Activity` **MUST** link back to the service that 
+it is associated with using `prov:wasAssociatedWith`.

@@ -94,9 +94,9 @@ a service is deployed by referencing a deployment function and providing its inp
 `dcat:DataService` that exposes datasets.
 
 Clients start from the Aggregator Server Description at the server base URL to discover the management endpoint, supported
-management flows, and the server’s deployment catalog ([[#aggregator-server-metadata]]). Using the management
+management flows, and the server's service catalog ([[#aggregator-server-metadata]]). Using the management
 endpoint, a client creates (or manages) an Aggregator Instance ([[#aggregator-management]]) and then follows the 
-instance’s Aggregator Description to find the instance’s service collection and deployment catalog
+instance's Aggregator Description to find the instance's service collection and service catalog
 ([[#aggregator-description]] and [[#aggregator-service-management]]).
 
 Management operations are authenticated and authorized unless a specific management flow explicitly allows unauthenticated
@@ -131,8 +131,8 @@ Core Roles and Components {#definitions-core}
     Instance. It serves one or more datasets and links to the FnO deployment function used to create it (see
     [[#aggregator-service-management]]).
 
-- **Deployment Catalog:** A catalog of FnO deployment functions supported by an Aggregator Server or Aggregator
-    Instance (see [[#server-level-deployment-catalog]] and [[#instance-level-deployment-catalog]]).
+- **Service Catalog:** A catalog of FnO deployment functions supported by an Aggregator Server or Aggregator
+    Instance (see [[#server-level-service-catalog]] and [[#instance-level-service-catalog]]).
 
 Identity, Authorization, and Tokens {#definitions-security}
 ----------------------------------------------------------
@@ -233,7 +233,7 @@ Security Boundaries {#security-boundaries}
 All security requirements are defined in [[#aggregator-security-model]]. At a high level:
 
 - **Server-level discovery resources:** deployments **MAY** expose the server description (see [[#server-description]]) and
-    the server-level deployment catalog (see [[#server-level-deployment-catalog]]) without authentication, or **MAY**
+    the server-level service catalog (see [[#server-level-service-catalog]]) without authentication, or **MAY**
     protect them using an OpenID Connect (OIDC) ID Token. The Client ID Document (see [[#client-id-document]]) is
     typically accessible without authentication.
 - **Management endpoint:** deployments **MAY** protect the management endpoint (see [[#aggregator-management]]) using OIDC.
@@ -324,7 +324,7 @@ Additional FnO metadata **MAY** be linked to a deployment function, such as an `
 
 <div class="example">
 ```turtle
-@base <http://aggregator.example.org/deployments#> .
+@base <http://aggregator.example.org/service-catalog#> .
 @prefix aggr: <https://w3id.org/aggregator#> .
 @prefix fno: <https://w3id.org/function/ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -358,13 +358,13 @@ Additional FnO metadata **MAY** be linked to a deployment function, such as an `
 ```
 </div>
 
-Deployment Catalog {#data-model-deployment-catalog}
+Service Catalog {#data-model-service-catalog}
 ---------------------------------------------------
 
-A Deployment Catalog references all deployment functions made available on an Aggregator Server.
+A Service Catalog references all deployment functions made available on an Aggregator Server.
 
-The Deployment Catalog:
-  - **MUST** be described as an `aggr:DeploymentCatalog`.
+The Service Catalog:
+  - **MUST** be described as an `aggr:ServiceCatalog`.
   - **MUST** reference all supported deployment functions using `aggr:hasDeploymentFunction`.
   - **MAY** reference a supported algorithm using `aggr:hasAlgorithm`.
   - **MAY** reference a supported mapping using `aggr:hasMapping`.
@@ -382,7 +382,7 @@ The Deployment Catalog:
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/>
 
-<> a aggr:DeploymentCatalog ;
+<> a aggr:ServiceCatalog ;
     aggr:hasDeploymentFunction
       <QueryViewDeployment> ,
       <http://example.org/external/ExternalFunction> ;
@@ -488,7 +488,8 @@ Provenance Log {#data-model-provenance-log}
 
 An Aggregator Service **MAY** link to an `aggr:ProvenanceLog` using `aggr:provenanceLog`.
 A Provenance Log **MUST** be described as an `aggr:ProvenanceLog` and **MAY** reference
-`prov:Activity` resources using `aggr:hasActivity`.
+`prov:Activity` resources using `aggr:hasActivity`. The `prov:Activity` **MUST** link back to the service that 
+it is associated with using `prov:wasAssociatedWith`.
 
 
 
@@ -539,10 +540,10 @@ in Turtle). Clients **MAY** rely on this type statement when consuming semantic 
 :: The value is a string containing the absolute URL of the Client ID Document ([[#client-id-document]]); in 
     the RDF representations, this member maps to the predicate `aggr:clientIdentifier` 
     ([[#clientIdentifier]]).
-: **deployment_catalog** (REQUIRED):
-:: The value is a string containing the absolute URL of the server-level Deployment Catalog
-    ([[#server-level-deployment-catalog]]); in the RDF representations, this member maps to the predicate
-    `aggr:deploymentCatalog` ([[#deploymentCatalog]]).
+: **service_catalog** (REQUIRED):
+:: The value is a string containing the absolute URL of the server-level Service Catalog
+    ([[#server-level-service-catalog]]); in the RDF representations, this member maps to the predicate
+    `aggr:serviceCatalog` ([[#serviceCatalog]]).
 
 <div class="example">
 ```json
@@ -561,7 +562,7 @@ in Turtle). Clients **MAY** rely on this type statement when consuming semantic 
   ],
   "version": "1.0.0",
   "client_identifier": "https://aggregator.example/client.jsonld",
-  "deployment_catalog": "https://aggregator.example/deployments"
+  "service_catalog": "https://aggregator.example/service-catalog"
 }
 ```
 </div>
@@ -577,16 +578,16 @@ aggregator, the `redirect_uris` property is **OPTIONAL** instead of **REQUIRED**
 the same Aggregator Server (depending on the implementation). Adding this property allows an Aggregator Server 
 implementation to restrict which clients may create aggregators on the server.
 
-Server-level Deployment Catalog {#server-level-deployment-catalog}
+Server-level Service Catalog {#server-level-service-catalog}
 ------------------------------------------------------------------
 
-The Deployment Catalog is an RDF document whose base resource, identified by the document's
-own retrieval URL, **MUST** be described as an `aggr:DeploymentCatalog` ([[#data-model-deployment-catalog]]).
-Resources referenced by the Deployment Catalog **MAY** either be included directly in the RDF document or
+The Service Catalog is an RDF document whose base resource, identified by the document's
+own retrieval URL, **MUST** be described as an `aggr:ServiceCatalog` ([[#data-model-service-catalog]]).
+Resources referenced by the Service Catalog **MAY** either be included directly in the RDF document or
 hosted by the Aggregator Server in separate documents.
  
 Aggregator servers **MUST** publish this catalog, at any deployment-specific URL of their choosing using the `GET` method. 
-The URL **MUST** be advertised in the [[#server-description]] via the `deployment_catalog` field.
+The URL **MUST** be advertised in the [[#server-description]] via the `service_catalog` field.
 The catalog **SHOULD** support HTTP content negotiation, allowing clients to request different RDF serializations 
 (e.g., Turtle, JSON-LD).
 
@@ -1540,7 +1541,7 @@ Aggregator Metadata {#aggregator-metadata}
 
 This endpoint provides metadata about the Aggregator Instance. Deployments **MAY** choose arbitrary paths for instance-level 
 endpoints. The Aggregator Metadata representation **MUST** include absolute URLs for those resources (e.g., the
-`deployment_catalog` and `service_collection_endpoint` fields) so clients can discover the deployment-specific layout.
+`service_catalog` and `service_collection_endpoint` fields) so clients can discover the deployment-specific layout.
 
 Aggregator Description {#aggregator-description}
 ----------------------------------------------------------
@@ -1573,10 +1574,10 @@ that the described resource has RDF type `aggr:Aggregator` ([[#Aggregator]]) (e.
 :: The value is a string timestamp indicating when the aggregator's access token will expire (recommended:
     `xsd:dateTime` lexical form, e.g., RFC 3339 [[RFC3339]]); in the RDF representations, this member maps to
     the predicate `aggr:tokenExpiry` ([[#tokenExpiry]]).
-: **deployment_catalog** (**REQUIRED**):
-:: The value is a string containing the absolute URL of the instance’s Deployment Catalog
-    ([[#instance-level-deployment-catalog]]); in the RDF representations, this member maps to the predicate
-    `aggr:deploymentCatalog` ([[#deploymentCatalog]]).
+: **service_catalog** (**REQUIRED**):
+:: The value is a string containing the absolute URL of the instance’s Service Catalog
+    ([[#instance-level-service-catalog]]); in the RDF representations, this member maps to the predicate
+    `aggr:serviceCatalog` ([[#serviceCatalog]]).
 : **service_collection_endpoint** (**REQUIRED**):
 :: The value is a string containing the absolute URL of the instance’s Service Collection to create and fetch the Aggregator 
     Services ([[#service-collection-endpoint]]); in the RDF representations, this member maps to the predicate
@@ -1594,25 +1595,25 @@ that case this document **MUST** be an RDF document that conforms to the WebID P
   "created_at": "2025-12-17T17:20:00Z",
   "login_status": true,
   "token_expiry": "2025-12-17T18:20:00Z",
-  "deployment_catalog": "https://aggregator.example/aggregators/agg-7890/deployments",
+  "service_catalog": "https://aggregator.example/aggregators/agg-7890/service-catalog",
   "service_collection_endpoint": "https://aggregator.example/aggregators/agg-7890/services",
   "oidcIssuer": "https://issuer.example/"
 }
 ```
 </div>
 
-Instance-level Deployment Catalog {#instance-level-deployment-catalog}
+Instance-level Service Catalog {#instance-level-service-catalog}
 ---------------------------------------------------------------------
 
-This endpoint is the instance-level extension of the server-level Deployment Catalog defined in
-[[#server-level-deployment-catalog]]. It allows the Aggregator Server to make certain deployment functions available
+This endpoint is the instance-level extension of the server-level Service Catalog defined in
+[[#server-level-service-catalog]]. It allows the Aggregator Server to make certain deployment functions available
 only to specific Aggregator instances by curating the catalog's contents per instance.
  
 Aggregator servers **MUST** publish this catalog at a deployment-specific URL of their choosing. This URL **MUST**
-be advertised in the [[#aggregator-description]] via the `deployment_catalog` field. The endpoint
-**MUST** follow the same content negotiation rules, and other requirements, as the server-level Deployment
-Catalog. Resources referenced by this Instance-Level Deployment Catalog **MAY** either be included directly in
-the RDF document or hosted by the Aggregator Server in separate documents. This Instance-Level Deployment
+be advertised in the [[#aggregator-description]] via the `service_catalog` field. The endpoint
+**MUST** follow the same content negotiation rules, and other requirements, as the server-level Service
+Catalog. Resources referenced by this Instance-Level Service Catalog **MAY** either be included directly in
+the RDF document or hosted by the Aggregator Server in separate documents. This Instance-Level Service
 Catalog, along with each resource referenced by it, **MUST** be protected using the [[#aggregator-security-model]].
 
 
@@ -1825,8 +1826,8 @@ Describes the service collection resource (e.g., `/services`).
 **subClassOf:** [schema:Collection](https://schema.org/Collection),
 [hydra:Collection](https://www.hydra-cg.com/spec/latest/core/#collections)
 
-### aggr:DeploymentCatalog ### {#DeploymentCatalog}
-Describes a deployment catalog resource that lists the deployment functions supported by an Aggregator Server
+### aggr:ServiceCatalog ### {#ServiceCatalog}
+Describes a service catalog resource that lists the deployment functions supported by an Aggregator Server
 (and optionally instance-specific deployment functions).
 
 **type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)<br>
@@ -1918,24 +1919,24 @@ Links an `aggr:ServiceCollection` to the `aggr:Service` instances it advertises.
 **range:** [aggr:Service](https://w3id.org/aggregator#Service)
 
 ### aggr:hasDeploymentFunction ### {#hasDeploymentFunction}
-Links an `aggr:DeploymentCatalog` to a supported `fno:Function` that deploys one or more Aggregator Services.
+Links an `aggr:ServiceCatalog` to a supported `fno:Function` that deploys one or more Aggregator Services.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:DeploymentCatalog](https://w3id.org/aggregator#DeploymentCatalog)<br>
+**domain:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)<br>
 **range:** [fno:Function](https://w3id.org/function/spec/#Function)
 
 ### aggr:hasAlgorithm ### {#hasAlgorithm}
-Links an `aggr:DeploymentCatalog` to an algorithm it supports.
+Links an `aggr:ServiceCatalog` to an algorithm it supports.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:DeploymentCatalog](https://w3id.org/aggregator#DeploymentCatalog)<br>
+**domain:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)<br>
 **range:** [fno:Algorithm](https://w3id.org/function/spec/#Algorithm)
 
 ### aggr:hasMapping ### {#hasMapping}
-Links an `aggr:DeploymentCatalog` to a mapping it supports.
+Links an `aggr:ServiceCatalog` to a mapping it supports.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:DeploymentCatalog](https://w3id.org/aggregator#DeploymentCatalog)<br>
+**domain:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)<br>
 **range:** [fno:Mapping](https://w3id.org/function/spec/#Mapping)
 
 ### aggr:status ### {#status}
@@ -2043,13 +2044,13 @@ Links an `aggr:AggregatorServer` to its Client ID Document.
 **domain:** [aggr:AggregatorServer](https://w3id.org/aggregator#AggregatorServer)<br>
 **range:** [xsd:anyURI](https://www.w3.org/TR/xmlschema11-2/#anyURI)
 
-### aggr:deploymentCatalog ### {#deploymentCatalog}
-References the deployment catalog of an `aggr:Aggregator` (its instance-level deployment catalog) or an
-`aggr:AggregatorServer` (its server-level deployment catalog).
+### aggr:serviceCatalog ### {#serviceCatalog}
+References the service catalog of an `aggr:Aggregator` (its instance-level service catalog) or an
+`aggr:AggregatorServer` (its server-level service catalog).
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
 **domain:** [aggr:Aggregator](https://w3id.org/aggregator#Aggregator), [aggr:AggregatorServer](https://w3id.org/aggregator#AggregatorServer)<br>
-**range:** [aggr:DeploymentCatalog](https://w3id.org/aggregator#DeploymentCatalog)
+**range:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)
 
 Claim Types {#vocabulary-claim-types}
 ---------------------------
@@ -2060,7 +2061,7 @@ Identifier for the UMA `claim_type` used to request or provide a transformation 
 **type:** [rdfs:Resource](https://www.w3.org/TR/rdf-schema/#ch_resource)
 
 Claim tokens of this type **MUST** be RDF descriptions of the intended transformation (for example an `fno:Execution` or a 
-reference to a deployment catalog entry). Acceptable `claim_token_format` values are URIs identifying RDF
+reference to a service catalog entry). Acceptable `claim_token_format` values are URIs identifying RDF
 serializations (such as `http://www.w3.org/ns/formats/Turtle` and `http://www.w3.org/ns/formats/JSON-LD`).
 
 ### aggr:derivation-access ### {#derivation-access}

@@ -24,7 +24,7 @@
     "Service": "aggr:Service",
     "ServiceRequest": "aggr:ServiceRequest",
     "ServiceCollection": "aggr:ServiceCollection",
-    "DeploymentCatalog": "aggr:DeploymentCatalog",
+    "ServiceCatalog": "aggr:ServiceCatalog",
     "ProvenanceLog": "aggr:ProvenanceLog",
 
     "hasService": { "@id": "aggr:hasService", "@type": "@id" },
@@ -38,7 +38,7 @@
     "fromServer": { "@id": "aggr:fromServer", "@type": "@id" },
     "fromService": { "@id": "aggr:fromService", "@type": "@id" },
     "provenanceLog": { "@id": "aggr:provenanceLog", "@type": "@id" },
-    "deploymentCatalog": { "@id": "aggr:deploymentCatalog", "@type": "@id" },
+    "serviceCatalog": { "@id": "aggr:serviceCatalog", "@type": "@id" },
     "status": "aggr:status",
     "statusDetail": "aggr:statusDetail",
     "createdAt": { "@id": "aggr:createdAt", "@type": "xsd:dateTime" },

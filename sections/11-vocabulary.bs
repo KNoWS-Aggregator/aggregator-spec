@@ -36,8 +36,8 @@ Describes the service collection resource (e.g., `/services`).
 **subClassOf:** [schema:Collection](https://schema.org/Collection),
 [hydra:Collection](https://www.hydra-cg.com/spec/latest/core/#collections)
 
-### aggr:DeploymentCatalog ### {#DeploymentCatalog}
-Describes a deployment catalog resource that lists the deployment functions supported by an Aggregator Server
+### aggr:ServiceCatalog ### {#ServiceCatalog}
+Describes a service catalog resource that lists the deployment functions supported by an Aggregator Server
 (and optionally instance-specific deployment functions).
 
 **type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)<br>
@@ -129,24 +129,24 @@ Links an `aggr:ServiceCollection` to the `aggr:Service` instances it advertises.
 **range:** [aggr:Service](https://w3id.org/aggregator#Service)
 
 ### aggr:hasDeploymentFunction ### {#hasDeploymentFunction}
-Links an `aggr:DeploymentCatalog` to a supported `fno:Function` that deploys one or more Aggregator Services.
+Links an `aggr:ServiceCatalog` to a supported `fno:Function` that deploys one or more Aggregator Services.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:DeploymentCatalog](https://w3id.org/aggregator#DeploymentCatalog)<br>
+**domain:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)<br>
 **range:** [fno:Function](https://w3id.org/function/spec/#Function)
 
 ### aggr:hasAlgorithm ### {#hasAlgorithm}
-Links an `aggr:DeploymentCatalog` to an algorithm it supports.
+Links an `aggr:ServiceCatalog` to an algorithm it supports.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:DeploymentCatalog](https://w3id.org/aggregator#DeploymentCatalog)<br>
+**domain:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)<br>
 **range:** [fno:Algorithm](https://w3id.org/function/spec/#Algorithm)
 
 ### aggr:hasMapping ### {#hasMapping}
-Links an `aggr:DeploymentCatalog` to a mapping it supports.
+Links an `aggr:ServiceCatalog` to a mapping it supports.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:DeploymentCatalog](https://w3id.org/aggregator#DeploymentCatalog)<br>
+**domain:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)<br>
 **range:** [fno:Mapping](https://w3id.org/function/spec/#Mapping)
 
 ### aggr:status ### {#status}
@@ -254,13 +254,13 @@ Links an `aggr:AggregatorServer` to its Client ID Document.
 **domain:** [aggr:AggregatorServer](https://w3id.org/aggregator#AggregatorServer)<br>
 **range:** [xsd:anyURI](https://www.w3.org/TR/xmlschema11-2/#anyURI)
 
-### aggr:deploymentCatalog ### {#deploymentCatalog}
-References the deployment catalog of an `aggr:Aggregator` (its instance-level deployment catalog) or an
-`aggr:AggregatorServer` (its server-level deployment catalog).
+### aggr:serviceCatalog ### {#serviceCatalog}
+References the service catalog of an `aggr:Aggregator` (its instance-level service catalog) or an
+`aggr:AggregatorServer` (its server-level service catalog).
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
 **domain:** [aggr:Aggregator](https://w3id.org/aggregator#Aggregator), [aggr:AggregatorServer](https://w3id.org/aggregator#AggregatorServer)<br>
-**range:** [aggr:DeploymentCatalog](https://w3id.org/aggregator#DeploymentCatalog)
+**range:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)
 
 Claim Types {#vocabulary-claim-types}
 ---------------------------
@@ -271,7 +271,7 @@ Identifier for the UMA `claim_type` used to request or provide a transformation 
 **type:** [rdfs:Resource](https://www.w3.org/TR/rdf-schema/#ch_resource)
 
 Claim tokens of this type **MUST** be RDF descriptions of the intended transformation (for example an `fno:Execution` or a 
-reference to a deployment catalog entry). Acceptable `claim_token_format` values are URIs identifying RDF
+reference to a service catalog entry). Acceptable `claim_token_format` values are URIs identifying RDF
 serializations (such as `http://www.w3.org/ns/formats/Turtle` and `http://www.w3.org/ns/formats/JSON-LD`).
 
 ### aggr:derivation-access ### {#derivation-access}
