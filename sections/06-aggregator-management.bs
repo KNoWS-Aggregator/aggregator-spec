@@ -48,7 +48,7 @@ Depending on `management_flow`, additional members are defined:
     - No additional members are required.
 
     In this flow the Aggregator Instance has no identity and all requests to upstream resource servers will be 
-    unauthenticated. In this flow the management POST request MIGHT not require authentication, depending on the 
+    unauthenticated. In this flow the management POST request MIGHT not require authentication, depending on the
     deployment’s policy.
 
 - **management_flow: "provision"**

@@ -28,8 +28,8 @@
       "@id": "aggr:clientIdentifier",
       "@type": "@id"
     },
-    "transformation_catalog": {
-      "@id": "aggr:transformationCatalog",
+    "service_catalog": {
+      "@id": "aggr:serviceCatalog",
       "@type": "@id"
     }
   }

@@ -45,10 +45,10 @@ in Turtle). Clients **MAY** rely on this type statement when consuming semantic 
 :: The value is a string containing the absolute URL of the Client ID Document ([[#client-id-document]]); in 
     the RDF representations, this member maps to the predicate `aggr:clientIdentifier` 
     ([[#clientIdentifier]]).
-: **transformation_catalog** (REQUIRED):
-:: The value is a string containing the absolute URL of the server-level Transformation Catalog 
-    ([[#server-level-transformation-catalog]]); in the RDF representations, this member maps to the predicate
-    `aggr:transformationCatalog` ([[#transformationCatalog]]).
+: **service_catalog** (REQUIRED):
+:: The value is a string containing the absolute URL of the server-level Service Catalog
+    ([[#server-level-service-catalog]]); in the RDF representations, this member maps to the predicate
+    `aggr:serviceCatalog` ([[#serviceCatalog]]).
 
 <div class="example">
 ```json
@@ -67,7 +67,7 @@ in Turtle). Clients **MAY** rely on this type statement when consuming semantic 
   ],
   "version": "1.0.0",
   "client_identifier": "https://aggregator.example/client.jsonld",
-  "transformation_catalog": "https://aggregator.example/transformations"
+  "service_catalog": "https://aggregator.example/service-catalog"
 }
 ```
 </div>
@@ -83,87 +83,15 @@ aggregator, the `redirect_uris` property is **OPTIONAL** instead of **REQUIRED**
 the same Aggregator Server (depending on the implementation). Adding this property allows an Aggregator Server 
 implementation to restrict which clients may create aggregators on the server.
 
-Server-level Transformation Catalog {#server-level-transformation-catalog}
---------------------------------------------------------------------------
+Server-level Service Catalog {#server-level-service-catalog}
+------------------------------------------------------------------
 
-The Transformation Catalog is an RDF document whose base resource, identified by the document's
-own retrieval URL, **MUST** be described as an `aggr:TransformationCatalog` ([[#data-model-tf-catalog]]). 
-Resources referenced by the Transformation Catalog **MAY** either be included directly in the RDF document or 
+The Service Catalog is an RDF document whose base resource, identified by the document's
+own retrieval URL, **MUST** be described as an `aggr:ServiceCatalog` ([[#data-model-service-catalog]]).
+Resources referenced by the Service Catalog **MAY** either be included directly in the RDF document or
 hosted by the Aggregator Server in separate documents.
  
 Aggregator servers **MUST** publish this catalog, at any deployment-specific URL of their choosing using the `GET` method. 
-The URL **MUST** be advertised in the [[#server-description]] via the `transformation_catalog` field. 
+The URL **MUST** be advertised in the [[#server-description]] via the `service_catalog` field.
 The catalog **SHOULD** support HTTP content negotiation, allowing clients to request different RDF serializations 
 (e.g., Turtle, JSON-LD). 
-
-A transformation **MAY** be linked to an `fnoc:Composition` using `fnoc:composition`. This **MAY** be done
-solely to describe the internal structure of a transformation. In this case, the composition serves as descriptive metadata 
-to provide additional transparency. Composite transformations remain `fno:Function` resources and therefore **MUST** be 
-advertised using `aggr:hasTransformation`. If all transformations referenced within the `fnoc:Composition` are also 
-included in the catalog, each of them represents a deployable service. This enables an Aggregator to expose a pipeline as a 
-single service while internally orchestrating multiple individual services.
-
-<div class="example">
-The following example describes a pipeline that:
-  1. Uses RML to map a non-RDF source.
-  2. Executes a query over the generated RDF.
-  3. Exposes the resulting query output.
-
-```turtle
-@base <http://aggregator.example.org/transformations#> .
-@prefix aggr: <https://w3id.org/aggregator#> .
-@prefix dct: <http://purl.org/dc/terms/> .
-@prefix fno: <https://w3id.org/function/ontology#> .
-@prefix fnoc: <https://fno.io/vocabulary/composition/0.1.0/> .
-
-<> a aggr:TransformationCatalog ;
-    dct:title "Aggregator transformations" ;
-    aggr:hasTransformation <RMLQueryPipeline> ;
-    aggr:hasTransformation <QueryView> ;
-    aggr:hasTransformation <RMLMapper> ;
-    
-<RMLQueryPipeline>
-  a fno:Function ;
-  fno:expects ( <RMLMapping> <QueryString> ) ;
-  fno:returns ( <ViewOutput> ) ;
-  fno:composition [
-    fnoc:composedOf [
-      fnoc:mapFrom [
-        fnoc:constituentFunction <RMLQueryPipeline> ;
-        fnoc:functionParameter <RMLMapping> .
-      ] ;
-      fnoc:mapTo [
-        fnoc:constituentFunction <RMLMapper> ;
-        fnoc:functionParameter <RMLMapping> .
-      ] .
-    ],[
-      fnoc:mapFrom [
-        fnoc:constituentFunction <RMLQueryPipeline> ;
-        fnoc:functionParameter <QueryString> .
-      ] ;
-      fnoc:mapTo [
-        fnoc:constituentFunction <QueryView> ;
-        fnoc:functionParameter <QueryString> .
-      ] .
-    ],[
-      fnoc:mapFrom [
-        fnoc:constituentFunction <RMLMapper> ;
-        fnoc:functionParameter <KGOutput> .
-      ] ;
-      fnoc:mapTo [
-        fnoc:constituentFunction <QueryView> ;
-        fnoc:functionParameter <QuerySource> ;
-      ] .
-    ],[
-      fnoc:mapFrom [
-        fnoc:constituentFunction <QueryView> ;
-        fnoc:functionOutput <ViewOutput> .
-      ] ;
-      fnoc:mapTo [
-        fnoc:constituentFunction <RMLQueryPipeline> ;
-        fnoc:functionParameter <ViewOutput> .
-      ] .
-    ] .
-  ] .
-```
-</div>

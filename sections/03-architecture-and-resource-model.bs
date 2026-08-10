@@ -14,7 +14,7 @@ This specification defines HTTP resources at three levels:
 - **Aggregator Instance resources:** instance metadata and service management (see [[#aggregator-metadata]] and
     [[#aggregator-service-management]]).
 - **Aggregator Service resources:** a service collection and individual services managed under the instance (see
-    [[#service-discovery]] and service resource and provenance).
+    [[#service-discovery]] and the service resource).
 
 To facilitate discovery, all resources **MUST** expose a hierarchy of HTTP `Link` headers ([[!Web-Linking]]),
 referencing the base URL of each level they belong to:
@@ -49,7 +49,7 @@ Security Boundaries {#security-boundaries}
 All security requirements are defined in [[#aggregator-security-model]]. At a high level:
 
 - **Server-level discovery resources:** deployments **MAY** expose the server description (see [[#server-description]]) and
-    the server-level transformation catalog (see [[#server-level-transformation-catalog]]) without authentication, or **MAY**
+    the server-level service catalog (see [[#server-level-service-catalog]]) without authentication, or **MAY**
     protect them using an OpenID Connect (OIDC) ID Token. The Client ID Document (see [[#client-id-document]]) is
     typically accessible without authentication.
 - **Management endpoint:** deployments **MAY** protect the management endpoint (see [[#aggregator-management]]) using OIDC.
@@ -74,9 +74,9 @@ Service in a path-based deployment:
 - Server description: `https://aggregator.example/`
 - Aggregator Management: `https://aggregator.example/registration`
 - Client ID Document: `https://aggregator.example/client.jsonld`
-- Transformation catalog: `https://aggregator.example/transformations`
+- Deployment catalog: `https://aggregator.example/deployments`
 - Instance description: `https://aggregator.example/agg1/`
-- Instance Transformation catalog: `https://aggregator.example/agg1/transformations`
+- Instance Deployment catalog: `https://aggregator.example/agg1/deployments`
 - Service collection: `https://aggregator.example/agg1/services`
 - Service description: `https://aggregator.example/agg1/services/service1/`
 - Service output: `https://aggregator.example/agg1/services/service1/output`

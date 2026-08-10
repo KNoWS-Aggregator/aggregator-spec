@@ -16,7 +16,7 @@ Describes an Aggregator Instance (its base URL is the Aggregator Description res
 **subClassOf:** [foaf:Agent](https://xmlns.com/foaf/0.1/Agent)
 
 ### aggr:Service ### {#Service}
-Represents a configured Aggregator pipeline that can be created, inspected, and removed via the Service
+Represents a configured Aggregator Service that can be created, inspected, and removed via the Service
 Management API (e.g., `/services/{service_id}`).
 
 **type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)<br>
@@ -36,16 +36,16 @@ Describes the service collection resource (e.g., `/services`).
 **subClassOf:** [schema:Collection](https://schema.org/Collection),
 [hydra:Collection](https://www.hydra-cg.com/spec/latest/core/#collections)
 
-### aggr:TransformationCatalog ### {#TransformationCatalog}
-Describes a transformation catalog resource that lists the transformations supported by an Aggregator Server
-(and optionally instance-specific transformations).
+### aggr:ServiceCatalog ### {#ServiceCatalog}
+Describes a service catalog resource that lists the deployment functions supported by an Aggregator Server
+(and optionally instance-specific deployment functions).
 
 **type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)<br>
 **subClassOf:** [schema:Collection](https://schema.org/Collection),
 [hydra:Collection](https://www.hydra-cg.com/spec/latest/core/#collections)
 
 ### aggr:ProvenanceLog ### {#ProvenanceLog}
-Describes the provenance of generated entities and performed executions of a running Aggregator Service
+Describes a collection of provenance activities associated with a running Aggregator Service.
 
 **type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)<br>
 **subClassOf:** [schema:Collection](https://schema.org/Collection),
@@ -128,41 +128,26 @@ Links an `aggr:ServiceCollection` to the `aggr:Service` instances it advertises.
 **domain:** [aggr:ServiceCollection](https://w3id.org/aggregator#ServiceCollection)<br>
 **range:** [aggr:Service](https://w3id.org/aggregator#Service)
 
-### aggr:hasTransformation ### {#hasTransformation}
-Links an `aggr:TransformationCatalog` to a supported `fno:Function`. Composite transformations are also linked
-with this property because they remain `fno:Function` resources.
+### aggr:hasDeploymentFunction ### {#hasDeploymentFunction}
+Links an `aggr:ServiceCatalog` to a supported `fno:Function` that deploys one or more Aggregator Services.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:TransformationCatalog](https://w3id.org/aggregator#TransformationCatalog)<br>
+**domain:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)<br>
 **range:** [fno:Function](https://w3id.org/function/spec/#Function)
 
-### aggr:hasAppliedTransformation ### {#hasAppliedTransformation}
-Links an `aggr:TransformationCatalog` to a reusable `fno:AppliedFunction` template it advertises.
-
-**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:TransformationCatalog](https://w3id.org/aggregator#TransformationCatalog)<br>
-**range:** [fno:AppliedFunction](https://w3id.org/function/spec/#AppliedFunction)
-
 ### aggr:hasAlgorithm ### {#hasAlgorithm}
-Links an `aggr:TransformationCatalog` to an algorithm it supports.
+Links an `aggr:ServiceCatalog` to an algorithm it supports.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:TransformationCatalog](https://w3id.org/aggregator#TransformationCatalog)<br>
+**domain:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)<br>
 **range:** [fno:Algorithm](https://w3id.org/function/spec/#Algorithm)
 
 ### aggr:hasMapping ### {#hasMapping}
-Links an `aggr:TransformationCatalog` to a mapping it supports.
+Links an `aggr:ServiceCatalog` to a mapping it supports.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:TransformationCatalog](https://w3id.org/aggregator#TransformationCatalog)<br>
+**domain:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)<br>
 **range:** [fno:Mapping](https://w3id.org/function/spec/#Mapping)
-
-### aggr:hasComposition ### {#hasComposition}
-Links an `aggr:TransformationCatalog` to a composition it supports.
-
-**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:TransformationCatalog](https://w3id.org/aggregator#TransformationCatalog)<br>
-**range:** [fno:Function](https://w3id.org/function/spec/#Composition)
 
 ### aggr:status ### {#status}
 Provides the lifecycle phase of an `aggr:Service` (values such as `running`, `stopped`, or `error`).
@@ -178,20 +163,14 @@ Provides a human-readable explanation of the current `aggr:Service` status (for 
 **domain:** [aggr:Service](https://w3id.org/aggregator#Service)<br>
 **range:** [xsd:string](https://www.w3.org/TR/xmlschema11-2/#string)
 
-### aggr:performs ### {#performs}
-Provides the transformation an `aggr:Service` performs.
+### aggr:deploymentFunction ### {#deploymentFunction}
+Links a service request and its resulting service to the FnO function used to deploy the service. The deployment
+function describes service creation and does not necessarily describe functionality performed by the deployed service.
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
 **domain:** [aggr:Service](https://w3id.org/aggregator#Service),
   [aggr:ServiceRequest](https://w3id.org/aggregator#ServiceRequest)<br>
 **range:** [fno:Function](https://w3id.org/function/spec/#Function)
-
-### aggr:applies ### {#applies}
-Links an `aggr:Service` to the `fno:AppliedFunction` that captures the configured parameter bindings for that service.
-
-**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [aggr:Service](https://w3id.org/aggregator#Service)<br>
-**range:** [fno:AppliedFunction](https://w3id.org/function/spec/#AppliedFunction)
 
 ### aggr:implements ### {#implements}
 Provides the implementation used by an `aggr:Service` to perform its transformation.
@@ -200,13 +179,6 @@ Provides the implementation used by an `aggr:Service` to perform its transformat
 **domain:** [aggr:Service](https://w3id.org/aggregator#Service),
   [aggr:ServiceRequest](https://w3id.org/aggregator#Service)<br>
 **range:** [fno:Implementation](https://w3id.org/function/spec/#Implementation)
-
-### aggr:forOutput ### {#forOutput}
-Links a `dcat:Dataset` exposed by an `aggr:Service` to the `fno:Output` it represents.
-
-**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
-**domain:** [dcat:Dataset](https://www.w3.org/TR/vocab-dcat-3/#Class:Dataset)<br>
-**range:** [fno:Output](https://w3id.org/function/spec/#Output)
 
 ### aggr:fromAggregator ### {#fromAggregator}
 References the base URL of the `aggr:Aggregator` an Aggregator Instance (or Aggregator Service) resource belongs to.
@@ -282,13 +254,13 @@ Links an `aggr:AggregatorServer` to its Client ID Document.
 **domain:** [aggr:AggregatorServer](https://w3id.org/aggregator#AggregatorServer)<br>
 **range:** [xsd:anyURI](https://www.w3.org/TR/xmlschema11-2/#anyURI)
 
-### aggr:transformationCatalog ### {#transformationCatalog}
-References the transformation catalog of an `aggr:Aggregator` (its instance-level transformation catalog) or an
-`aggr:AggregatorServer` (its server-level transformation catalog).
+### aggr:serviceCatalog ### {#serviceCatalog}
+References the service catalog of an `aggr:Aggregator` (its instance-level service catalog) or an
+`aggr:AggregatorServer` (its server-level service catalog).
 
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
 **domain:** [aggr:Aggregator](https://w3id.org/aggregator#Aggregator), [aggr:AggregatorServer](https://w3id.org/aggregator#AggregatorServer)<br>
-**range:** [aggr:TransformationCatalog](https://w3id.org/aggregator#TransformationCatalog)
+**range:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)
 
 Claim Types {#vocabulary-claim-types}
 ---------------------------
@@ -299,7 +271,7 @@ Identifier for the UMA `claim_type` used to request or provide a transformation 
 **type:** [rdfs:Resource](https://www.w3.org/TR/rdf-schema/#ch_resource)
 
 Claim tokens of this type **MUST** be RDF descriptions of the intended transformation (for example an `fno:Execution` or a 
-reference to a transformation catalog entry). Acceptable `claim_token_format` values are URIs identifying RDF 
+reference to a service catalog entry). Acceptable `claim_token_format` values are URIs identifying RDF
 serializations (such as `http://www.w3.org/ns/formats/Turtle` and `http://www.w3.org/ns/formats/JSON-LD`).
 
 ### aggr:derivation-access ### {#derivation-access}
