@@ -165,8 +165,8 @@ Content-Type: application/json
 Access delegation allows upstream data owners to retain policy control over who **MAY** access derived resources after
 those resources have been transformed and republished by an Aggregator Service. It operates through a
 `derivation_resource_id` issued by the UAS that binds the upstream resource, the intended transformation, and the
-resulting derived resource. Clients wishing to access a derived resource **MUST** demonstrate to the AAS that they also
-hold access to the upstream resources it was derived from.
+resulting derived resource. Clients wishing to access a derived resource **MUST** demonstrate to the AAS they have been 
+granted access to all of these `derivation_resource_id`'s by the UAS's.
 
 #### Upstream: Requesting Derivation Creation Access #### {#derivation-upstream}
 
@@ -285,7 +285,7 @@ Content-Type: application/json
 #### Client Access to Delegated Derived Resources #### {#derivation-client}
 
 When a derived resource has a `derived_from` entry in its AAS registration, the AAS **MUST** enforce that Clients
-demonstrate access to each listed upstream resource before issuing an RPT.
+demonstrate access to each listed `derivation_resource_id` before issuing an RPT.
 
 If the Client presents a ticket for such a resource without the required upstream claim tokens, the AAS **MUST** respond
 with a `need_info` error. The `required_claims` array **MUST** contain one entry per upstream dependency, each with:

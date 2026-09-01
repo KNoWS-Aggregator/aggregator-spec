@@ -2046,7 +2046,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p data-fill-with="logo"></p>
    <h1 class="no-ref p-name" id="title">Aggregator Specification</h1>
    <h2 class="heading no-num no-ref no-toc settled" id="profile-and-date"><span class="content">Living Document,
-    <time class="dt-updated" datetime="2026-08-10">10 August 2026</time></span></h2>
+    <time class="dt-updated" datetime="2026-09-01">1 September 2026</time></span></h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>Previous Versions:
@@ -2064,7 +2064,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p class="copyright" data-fill-with="copyright"><a href="http://creativecommons.org/publicdomain/zero/1.0/" rel="license"><img alt="CC0" height="15" src="https://licensebuttons.net/p/zero/1.0/80x15.png" width="80"></a>
 To the extent possible under law, the editors have waived all copyright
 and related or neighboring rights to this work.
-In addition, as of 10 August 2026,
+In addition, as of 1 September 2026,
 the editors have made this specification available under the
 <a href="https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0" rel="license">Open Web Foundation Agreement Version 1.0</a>,
 which is available at https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0.
@@ -3500,8 +3500,8 @@ dereferenceable by the UAS, the Aggregator <strong>MAY</strong> provide a URI re
    <p>Access delegation allows upstream data owners to retain policy control over who <strong>MAY</strong> access derived resources after
 those resources have been transformed and republished by an Aggregator Service. It operates through a
 <code>derivation_resource_id</code> issued by the UAS that binds the upstream resource, the intended transformation, and the
-resulting derived resource. Clients wishing to access a derived resource <strong>MUST</strong> demonstrate to the AAS that they also
-hold access to the upstream resources it was derived from.</p>
+resulting derived resource. Clients wishing to access a derived resource <strong>MUST</strong> demonstrate to the AAS they have been 
+granted access to all of these <code>derivation_resource_id</code>’s by the UAS’s.</p>
    <h5 class="heading settled" data-level="7.3.2.1" id="derivation-upstream"><span class="secno">7.3.2.1. </span><span class="content">Upstream: Requesting Derivation Creation Access</span><a class="self-link" href="#derivation-upstream"></a></h5>
    <p>When the Aggregator intends to create a derived resource, it <strong>MUST</strong> include the scope
 <code>urn:knows:uma:scopes:derivation-creation</code> in the UMA token request to the UAS. If the URS is itself an Aggregator
@@ -3590,7 +3590,7 @@ delete the <code>derivation_resource_id</code> at the UAS using the <code>manage
    </div>
    <h5 class="heading settled" data-level="7.3.2.2" id="derivation-client"><span class="secno">7.3.2.2. </span><span class="content">Client Access to Delegated Derived Resources</span><a class="self-link" href="#derivation-client"></a></h5>
    <p>When a derived resource has a <code>derived_from</code> entry in its AAS registration, the AAS <strong>MUST</strong> enforce that Clients
-demonstrate access to each listed upstream resource before issuing an RPT.</p>
+demonstrate access to each listed <code>derivation_resource_id</code> before issuing an RPT.</p>
    <p>If the Client presents a ticket for such a resource without the required upstream claim tokens, the AAS <strong>MUST</strong> respond
 with a <code>need_info</code> error. The <code>required_claims</code> array <strong>MUST</strong> contain one entry per upstream dependency, each with:</p>
    <ul>
