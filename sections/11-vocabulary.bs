@@ -23,6 +23,16 @@ Management API (e.g., `/services/{service_id}`).
 **subClassOf:** [prov:SoftwareAgent](https://www.w3.org/TR/prov-o/#SoftwareAgent),
 [dcat:DataService](https://www.w3.org/TR/vocab-dcat-3/#DataService)
 
+### aggr:ServiceProfile ### {#ServiceProfile}
+Describes the semantic interface to which an `aggr:Service` can conform.
+
+**type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)
+
+### aggr:Endpoint ### {#Endpoint}
+Describes an endpoint supported by an Aggregator Service Profile.
+
+**type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)
+
 ### aggr:AggregatorServer ### {#AggregatorServer}
 Describes the Aggregator Server Description document that advertises discovery metadata.
 
@@ -39,6 +49,13 @@ Describes the service collection resource (e.g., `/services`).
 ### aggr:ServiceCatalog ### {#ServiceCatalog}
 Describes a service catalog resource that lists the deployment functions supported by an Aggregator Server
 (and optionally instance-specific deployment functions).
+
+**type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)<br>
+**subClassOf:** [schema:Collection](https://schema.org/Collection),
+[hydra:Collection](https://www.hydra-cg.com/spec/latest/core/#collections)
+
+### aggr:ProfileCatalog ### {#ProfileCatalog}
+Describes a catalog of Aggregator Service Profiles supported by an Aggregator Server or Aggregator Instance.
 
 **type:** [rdfs:Class](https://www.w3.org/TR/rdf-schema/#ch_class)<br>
 **subClassOf:** [schema:Collection](https://schema.org/Collection),
@@ -134,6 +151,97 @@ Links an `aggr:ServiceCatalog` to a supported `fno:Function` that deploys one or
 **type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
 **domain:** [aggr:ServiceCatalog](https://w3id.org/aggregator#ServiceCatalog)<br>
 **range:** [fno:Function](https://w3id.org/function/spec/#Function)
+
+### aggr:profileCatalog ### {#profileCatalog}
+References the Profile Catalog of an `aggr:Aggregator` or `aggr:AggregatorServer`.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [aggr:Aggregator](https://w3id.org/aggregator#Aggregator), [aggr:AggregatorServer](https://w3id.org/aggregator#AggregatorServer)<br>
+**range:** [aggr:ProfileCatalog](https://w3id.org/aggregator#ProfileCatalog)
+
+### aggr:hasProfile ### {#hasProfile}
+Links an `aggr:ProfileCatalog` to an Aggregator Service Profile supported in the catalog's scope.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [aggr:ProfileCatalog](https://w3id.org/aggregator#ProfileCatalog)<br>
+**range:** [aggr:ServiceProfile](https://w3id.org/aggregator#ServiceProfile)
+
+### aggr:performs ### {#performs}
+Links an `aggr:ServiceProfile` to a function that conforming services can perform.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [aggr:ServiceProfile](https://w3id.org/aggregator#ServiceProfile)<br>
+**range:** [fno:Function](https://w3id.org/function/spec/#Function)
+
+### aggr:composition ### {#composition}
+Links an `aggr:ServiceProfile` to a composition describing dataflow between its
+functions.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [aggr:ServiceProfile](https://w3id.org/aggregator#ServiceProfile)<br>
+**range:** [fnoc:Composition](https://fno.io/spec/#Composition)
+
+### aggr:supportsEndpoint ### {#supportsEndpoint}
+Links an `aggr:ServiceProfile` to an endpoint supported by conforming services.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [aggr:ServiceProfile](https://w3id.org/aggregator#ServiceProfile)<br>
+**range:** [aggr:Endpoint](https://w3id.org/aggregator#Endpoint)
+
+### aggr:path ### {#path}
+Specifies the path of an endpoint relative to the IRI of a conforming service.
+Its value begins with `/` and is appended to the service IRI after removing any
+trailing `/` from that IRI.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [aggr:Endpoint](https://w3id.org/aggregator#Endpoint)<br>
+**range:** [xsd:string](https://www.w3.org/TR/xmlschema11-2/#string)
+
+### aggr:forOutput ### {#forOutput}
+Identifies the function output represented by a dataset served by a conforming service.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [dcat:Dataset](https://www.w3.org/TR/vocab-dcat-3/#Dataset)<br>
+**range:** [fno:Output](https://w3id.org/function/spec/#Output)
+
+### aggr:updates ### {#updates}
+Links an operation to a blank node that identifies one or more functions and
+the parameters whose values the operation updates for those functions.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [hydra:Operation](https://www.hydra-cg.com/spec/latest/core/#hydra:Operation)
+
+### aggr:function ### {#function}
+Identifies a function in an `aggr:updates` or `aggr:returns` description.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**range:** [fno:Function](https://w3id.org/function/spec/#Function)
+
+### aggr:parameter ### {#parameter}
+Identifies a parameter in an `aggr:updates` description.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**range:** [fno:Parameter](https://w3id.org/function/spec/#Parameter)
+
+### aggr:output ### {#output}
+Identifies the output in an `aggr:returns` description.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**range:** [fno:Output](https://w3id.org/function/spec/#Output)
+
+### aggr:executes ### {#executes}
+Links an operation to the function it executes.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [hydra:Operation](https://www.hydra-cg.com/spec/latest/core/#hydra:Operation)<br>
+**range:** [fno:Function](https://w3id.org/function/spec/#Function)
+
+### aggr:returns ### {#returns}
+Links an operation to a blank node that identifies the function and output
+returned by the operation.
+
+**type:** [rdf:Property](https://www.w3.org/TR/rdf-schema/#ch_property)<br>
+**domain:** [hydra:Operation](https://www.hydra-cg.com/spec/latest/core/#hydra:Operation)
 
 ### aggr:hasAlgorithm ### {#hasAlgorithm}
 Links an `aggr:ServiceCatalog` to an algorithm it supports.
