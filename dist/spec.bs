@@ -1654,210 +1654,92 @@ A catalog may reference profiles hosted in separate RDF documents.
 
 <https://aggregator.example.org/profiles>
   a aggr:ProfileCatalog ;
-  aggr:hasProfile <https://example.org/profiles/federated-learning-client> .
+  aggr:hasProfile <https://example.org/profiles/uppercase> .
 ```
 </div>
 
 ### Example ### {#service-profile-example}
 
 <div class="example">
-This generic federated-learning client profile provides data preparation,
-training, and evaluation. Its deployment function accepts the URL of a document
-listing the data sources used by `fl:prepareData`.
+This profile describes a service that converts text to uppercase. A `POST` to
+`/run` supplies the text and runs the function. A `GET` to `/result` returns the
+converted text.
 
 ```turtle
 @prefix aggr: <https://w3id.org/aggregator#> .
-@prefix dct: <http://purl.org/dc/terms/> .
 @prefix fno: <https://w3id.org/function/ontology#> .
-@prefix fnoc: <https://w3id.org/function/vocabulary/composition#> .
 @prefix hydra: <http://www.w3.org/ns/hydra/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix fl: <https://example.org/profiles/federated-learning-client#> .
-@prefix deploy: <https://aggregator.example.org/deployments#> .
+@prefix text: <https://example.org/profiles/uppercase#> .
 
-<https://example.org/profiles/federated-learning-client>
+<https://example.org/profiles/uppercase>
   a aggr:ServiceProfile ;
-  aggr:performs fl:prepareData, fl:train, fl:evaluate ;
-  aggr:composition fl:dataflow ;
+  aggr:performs text:uppercase ;
   aggr:supportsEndpoint
     [ a aggr:Endpoint ;
-      aggr:path "/prepare" ;
-      hydra:supportedOperation [
-        a hydra:Operation ;
-        hydra:method "POST" ;
-        aggr:executes fl:prepareData
-      ]
-    ],
-    [ a aggr:Endpoint ;
-      aggr:path "/session/start" ;
+      aggr:path "/run" ;
       hydra:supportedOperation [
         a hydra:Operation ;
         hydra:method "POST" ;
         aggr:updates [
-          aggr:function fl:train ;
-          aggr:parameter fl:sessionId, fl:clientId
-        ],[
-          aggr:function fl:evaluate ;
-          aggr:parameter fl:sessionId, fl:clientId
-        ]
-      ]
-    ],
-    [ a aggr:Endpoint ;
-      aggr:path "/train" ;
-      hydra:supportedOperation [
-        a hydra:Operation ;
-        hydra:method "POST" ;
-        aggr:updates [
-          aggr:function fl:train ;
-          aggr:parameter fl:roundId, fl:globalWeights
+          aggr:function text:uppercase ;
+          aggr:parameter text:input
         ] ;
-        aggr:executes fl:train
+        aggr:executes text:uppercase
       ]
     ],
     [ a aggr:Endpoint ;
-      aggr:path "/weights" ;
+      aggr:path "/result" ;
       hydra:supportedOperation [
         a hydra:Operation ;
         hydra:method "GET" ;
         aggr:returns [
-          aggr:function fl:train ;
-          aggr:output fl:clientWeights
-        ]
-      ]
-    ],
-    [ a aggr:Endpoint ;
-      aggr:path "/evaluate" ;
-      hydra:supportedOperation [
-        a hydra:Operation ;
-        hydra:method "POST" ;
-        aggr:updates [
-          aggr:function fl:evaluate ;
-          aggr:parameter fl:roundId, fl:globalWeights
-        ] ;
-        aggr:executes fl:evaluate
-      ]
-    ],
-    [ a aggr:Endpoint ;
-      aggr:path "/evaluation-metrics" ;
-      hydra:supportedOperation [
-        a hydra:Operation ;
-        hydra:method "GET" ;
-        aggr:returns [
-          aggr:function fl:evaluate ;
-          aggr:output fl:evaluationMetrics
+          aggr:function text:uppercase ;
+          aggr:output text:result
         ]
       ]
     ] .
 
-fl:dataflow
-  a fnoc:Composition ;
-  fnoc:composedOf
-    [ fnoc:mapFrom [
-        fnoc:constituentFunction fl:prepareData ;
-        fnoc:functionOutput fl:trainingSet
-      ] ;
-      fnoc:mapTo [
-        fnoc:constituentFunction fl:train ;
-        fnoc:functionParameter fl:trainingData
-      ]
-    ],
-    [ fnoc:mapFrom [
-        fnoc:constituentFunction fl:prepareData ;
-        fnoc:functionOutput fl:evaluationSet
-      ] ;
-      fnoc:mapTo [
-        fnoc:constituentFunction fl:evaluate ;
-        fnoc:functionParameter fl:evaluationData
-      ]
-    ] .
-
-fl:prepareData
+text:uppercase
   a fno:Function ;
-  fno:expects ( fl:dataSources ) ;
-  fno:returns ( fl:trainingSet fl:evaluationSet ) .
+  fno:expects ( text:input ) ;
+  fno:returns ( text:result ) .
 
-fl:train
-  a fno:Function ;
-  fno:expects (
-    fl:trainingData fl:sessionId fl:clientId fl:roundId fl:globalWeights
-  ) ;
-  fno:returns ( fl:clientWeights ) .
-
-fl:evaluate
-  a fno:Function ;
-  fno:expects (
-    fl:evaluationData fl:sessionId fl:clientId fl:roundId fl:globalWeights
-  ) ;
-  fno:returns ( fl:evaluationMetrics ) .
-
-fl:dataSources
+text:input
   a fno:Parameter ;
-  fno:predicate fl:data-sources ;
-  fno:type xsd:anyURI ;
+  fno:predicate text:inputValue ;
+  fno:type xsd:string ;
   fno:required true .
 
-fl:trainingData, fl:evaluationData, fl:sessionId, fl:clientId,
-  fl:roundId, fl:globalWeights a fno:Parameter .
-
-fl:trainingSet, fl:evaluationSet, fl:clientWeights,
-  fl:evaluationMetrics a fno:Output .
-
-deploy:FederatedLearningClient
-  a fno:Function ;
-  fno:expects ( fl:dataSources ) ;
-  fno:returns ( deploy:FederatedLearningClientOutput ) .
-
-deploy:FederatedLearningClientOutput
+text:result
   a fno:Output ;
-  fno:type aggr:Service ;
-  fno:predicate fl:service ;
-  dct:conformsTo <https://example.org/profiles/federated-learning-client> .
+  fno:predicate text:resultValue ;
+  fno:type xsd:string .
 ```
 </div>
 
 <div class="example">
-The corresponding service describes every function output as a dataset. Only
-outputs exposed by an endpoint require a distribution.
+The corresponding service links the function output to a dataset. The
+dataset's download URL matches the `/result` endpoint declared by the profile.
 
 ```turtle
 @prefix aggr: <https://w3id.org/aggregator#> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix fl: <https://example.org/profiles/federated-learning-client#> .
-@prefix deploy: <https://aggregator.example.org/deployments#> .
-@prefix svc: <https://aggregator.example.org/agg1/services/fl-client#> .
+@prefix text: <https://example.org/profiles/uppercase#> .
+@prefix svc: <https://aggregator.example.org/agg1/services/uppercase#> .
 
-<https://aggregator.example.org/agg1/services/fl-client>
+<https://aggregator.example.org/agg1/services/uppercase>
   a aggr:Service, dcat:DataService ;
-  aggr:deploymentFunction deploy:FederatedLearningClient ;
-  dct:conformsTo <https://example.org/profiles/federated-learning-client> ;
-  dcat:servesDataset svc:training-set,
-    svc:evaluation-set,
-    svc:client-weights,
-    svc:evaluation-metrics .
+  dct:conformsTo <https://example.org/profiles/uppercase> ;
+  dcat:servesDataset svc:result .
 
-svc:training-set
+svc:result
   a dcat:Dataset ;
-  aggr:forOutput fl:trainingSet .
-
-svc:evaluation-set
-  a dcat:Dataset ;
-  aggr:forOutput fl:evaluationSet .
-
-svc:client-weights
-  a dcat:Dataset ;
-  aggr:forOutput fl:clientWeights ;
+  aggr:forOutput text:result ;
   dcat:distribution [
     a dcat:Distribution ;
-    dcat:downloadURL <https://aggregator.example.org/agg1/services/fl-client/weights>
-  ] .
-
-svc:evaluation-metrics
-  a dcat:Dataset ;
-  aggr:forOutput fl:evaluationMetrics ;
-  dcat:distribution [
-    a dcat:Distribution ;
-    dcat:accessURL <https://aggregator.example.org/agg1/services/fl-client/evaluation-metrics>
+    dcat:downloadURL <https://aggregator.example.org/agg1/services/uppercase/result>
   ] .
 ```
 </div>

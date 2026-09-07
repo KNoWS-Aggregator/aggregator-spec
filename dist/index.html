@@ -1,5 +1,5 @@
 <!doctype html><html lang="en">
- <head><script type="text/javascript">(function(){var s=document.createElement("script");var port=59754;s.src="//"+window.location.hostname+":"+port+"/livereload.js?port="+port;document.head.appendChild(s);})();</script>
+ <head>
   <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
   <title>Aggregator Specification</title>
   <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
@@ -2046,7 +2046,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p data-fill-with="logo"></p>
    <h1 class="no-ref p-name" id="title">Aggregator Specification</h1>
    <h2 class="heading no-num no-ref no-toc settled" id="profile-and-date"><span class="content">Living Document,
-    <time class="dt-updated" datetime="2026-09-04">4 September 2026</time></span></h2>
+    <time class="dt-updated" datetime="2026-09-07">7 September 2026</time></span></h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>Previous Versions:
@@ -2064,7 +2064,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p class="copyright" data-fill-with="copyright"><a href="http://creativecommons.org/publicdomain/zero/1.0/" rel="license"><img alt="CC0" height="15" src="https://licensebuttons.net/p/zero/1.0/80x15.png" width="80"></a>
 To the extent possible under law, the editors have waived all copyright
 and related or neighboring rights to this work.
-In addition, as of 4 September 2026,
+In addition, as of 7 September 2026,
 the editors have made this specification available under the
 <a href="https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0" rel="license">Open Web Foundation Agreement Version 1.0</a>,
 which is available at https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0.
@@ -3869,216 +3869,98 @@ assume profile support.</p>
 server-level Profile Catalog <strong>MUST</strong> reference that profile using
 <code>aggr:hasProfile</code>.</p>
    <p>A catalog may reference profiles hosted in separate RDF documents.</p>
-   <div class="example" id="example-7dd79e8d">
-    <a class="self-link" href="#example-7dd79e8d"></a>
+   <div class="example" id="example-b05cf196">
+    <a class="self-link" href="#example-b05cf196"></a>
 
 <pre class="highlight language-turtle"><c- k>@prefix</c-> <c- nn>aggr:</c-> <c- g>&lt;https://w3id.org/aggregator#></c-> <c- p>.</c->
 
 <c- g>&lt;https://aggregator.example.org/profiles></c->
   <c- b>a</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>ProfileCatalog</c-> <c- p>;</c->
-  <c- nn>aggr</c-><c- p>:</c-><c- f>hasProfile</c-> <c- g>&lt;https://example.org/profiles/federated-learning-client></c-> <c- p>.</c->
+  <c- nn>aggr</c-><c- p>:</c-><c- f>hasProfile</c-> <c- g>&lt;https://example.org/profiles/uppercase></c-> <c- p>.</c->
 </pre>
    </div>
    <h4 class="heading settled" data-level="10.1.5" id="service-profile-example"><span class="secno">10.1.5. </span><span class="content">Example</span><a class="self-link" href="#service-profile-example"></a></h4>
-   <div class="example" id="example-850c7556">
-    <a class="self-link" href="#example-850c7556"></a>
-This generic federated-learning client profile provides data preparation,
-training, and evaluation. Its deployment function accepts the URL of a document
-listing the data sources used by <code>fl:prepareData</code>.
+   <div class="example" id="example-ee2a7d8a">
+    <a class="self-link" href="#example-ee2a7d8a"></a>
+This profile describes a service that converts text to uppercase. A <code>POST</code> to
+<code>/run</code> supplies the text and runs the function. A <code>GET</code> to <code>/result</code> returns the
+converted text.
 
 
 <pre class="highlight language-turtle"><c- k>@prefix</c-> <c- nn>aggr:</c-> <c- g>&lt;https://w3id.org/aggregator#></c-> <c- p>.</c->
-<c- k>@prefix</c-> <c- nn>dct:</c-> <c- g>&lt;http://purl.org/dc/terms/></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>fno:</c-> <c- g>&lt;https://w3id.org/function/ontology#></c-> <c- p>.</c->
-<c- k>@prefix</c-> <c- nn>fnoc:</c-> <c- g>&lt;https://w3id.org/function/vocabulary/composition#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>hydra:</c-> <c- g>&lt;http://www.w3.org/ns/hydra/core#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>xsd:</c-> <c- g>&lt;http://www.w3.org/2001/XMLSchema#></c-> <c- p>.</c->
-<c- k>@prefix</c-> <c- nn>fl:</c-> <c- g>&lt;https://example.org/profiles/federated-learning-client#></c-> <c- p>.</c->
-<c- k>@prefix</c-> <c- nn>deploy:</c-> <c- g>&lt;https://aggregator.example.org/deployments#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>text:</c-> <c- g>&lt;https://example.org/profiles/uppercase#></c-> <c- p>.</c->
 
-<c- g>&lt;https://example.org/profiles/federated-learning-client></c->
+<c- g>&lt;https://example.org/profiles/uppercase></c->
   <c- b>a</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>ServiceProfile</c-> <c- p>;</c->
-  <c- nn>aggr</c-><c- p>:</c-><c- f>performs</c-> <c- nn>fl</c-><c- p>:</c-><c- f>prepareData</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>train</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluate</c-> <c- p>;</c->
-  <c- nn>aggr</c-><c- p>:</c-><c- f>composition</c-> <c- nn>fl</c-><c- p>:</c-><c- f>dataflow</c-> <c- p>;</c->
+  <c- nn>aggr</c-><c- p>:</c-><c- f>performs</c-> <c- nn>text</c-><c- p>:</c-><c- f>uppercase</c-> <c- p>;</c->
   <c- nn>aggr</c-><c- p>:</c-><c- f>supportsEndpoint</c->
     <c- p>[</c-> <c- b>a</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>Endpoint</c-> <c- p>;</c->
-      <c- nn>aggr</c-><c- p>:</c-><c- f>path</c-> <c- s>"/prepare"</c-> <c- p>;</c->
-      <c- nn>hydra</c-><c- p>:</c-><c- f>supportedOperation</c-> <c- p>[</c->
-        <c- b>a</c-> <c- nn>hydra</c-><c- p>:</c-><c- f>Operation</c-> <c- p>;</c->
-        <c- nn>hydra</c-><c- p>:</c-><c- f>method</c-> <c- s>"POST"</c-> <c- p>;</c->
-        <c- nn>aggr</c-><c- p>:</c-><c- f>executes</c-> <c- nn>fl</c-><c- p>:</c-><c- f>prepareData</c->
-      <c- p>]</c->
-    <c- p>],</c->
-    <c- p>[</c-> <c- b>a</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>Endpoint</c-> <c- p>;</c->
-      <c- nn>aggr</c-><c- p>:</c-><c- f>path</c-> <c- s>"/session/start"</c-> <c- p>;</c->
+      <c- nn>aggr</c-><c- p>:</c-><c- f>path</c-> <c- s>"/run"</c-> <c- p>;</c->
       <c- nn>hydra</c-><c- p>:</c-><c- f>supportedOperation</c-> <c- p>[</c->
         <c- b>a</c-> <c- nn>hydra</c-><c- p>:</c-><c- f>Operation</c-> <c- p>;</c->
         <c- nn>hydra</c-><c- p>:</c-><c- f>method</c-> <c- s>"POST"</c-> <c- p>;</c->
         <c- nn>aggr</c-><c- p>:</c-><c- f>updates</c-> <c- p>[</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>function</c-> <c- nn>fl</c-><c- p>:</c-><c- f>train</c-> <c- p>;</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>parameter</c-> <c- nn>fl</c-><c- p>:</c-><c- f>sessionId</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>clientId</c->
-        <c- p>],[</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>function</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluate</c-> <c- p>;</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>parameter</c-> <c- nn>fl</c-><c- p>:</c-><c- f>sessionId</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>clientId</c->
-        <c- p>]</c->
-      <c- p>]</c->
-    <c- p>],</c->
-    <c- p>[</c-> <c- b>a</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>Endpoint</c-> <c- p>;</c->
-      <c- nn>aggr</c-><c- p>:</c-><c- f>path</c-> <c- s>"/train"</c-> <c- p>;</c->
-      <c- nn>hydra</c-><c- p>:</c-><c- f>supportedOperation</c-> <c- p>[</c->
-        <c- b>a</c-> <c- nn>hydra</c-><c- p>:</c-><c- f>Operation</c-> <c- p>;</c->
-        <c- nn>hydra</c-><c- p>:</c-><c- f>method</c-> <c- s>"POST"</c-> <c- p>;</c->
-        <c- nn>aggr</c-><c- p>:</c-><c- f>updates</c-> <c- p>[</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>function</c-> <c- nn>fl</c-><c- p>:</c-><c- f>train</c-> <c- p>;</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>parameter</c-> <c- nn>fl</c-><c- p>:</c-><c- f>roundId</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>globalWeights</c->
+          <c- nn>aggr</c-><c- p>:</c-><c- f>function</c-> <c- nn>text</c-><c- p>:</c-><c- f>uppercase</c-> <c- p>;</c->
+          <c- nn>aggr</c-><c- p>:</c-><c- f>parameter</c-> <c- nn>text</c-><c- p>:</c-><c- f>input</c->
         <c- p>]</c-> <c- p>;</c->
-        <c- nn>aggr</c-><c- p>:</c-><c- f>executes</c-> <c- nn>fl</c-><c- p>:</c-><c- f>train</c->
+        <c- nn>aggr</c-><c- p>:</c-><c- f>executes</c-> <c- nn>text</c-><c- p>:</c-><c- f>uppercase</c->
       <c- p>]</c->
     <c- p>],</c->
     <c- p>[</c-> <c- b>a</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>Endpoint</c-> <c- p>;</c->
-      <c- nn>aggr</c-><c- p>:</c-><c- f>path</c-> <c- s>"/weights"</c-> <c- p>;</c->
+      <c- nn>aggr</c-><c- p>:</c-><c- f>path</c-> <c- s>"/result"</c-> <c- p>;</c->
       <c- nn>hydra</c-><c- p>:</c-><c- f>supportedOperation</c-> <c- p>[</c->
         <c- b>a</c-> <c- nn>hydra</c-><c- p>:</c-><c- f>Operation</c-> <c- p>;</c->
         <c- nn>hydra</c-><c- p>:</c-><c- f>method</c-> <c- s>"GET"</c-> <c- p>;</c->
         <c- nn>aggr</c-><c- p>:</c-><c- f>returns</c-> <c- p>[</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>function</c-> <c- nn>fl</c-><c- p>:</c-><c- f>train</c-> <c- p>;</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>output</c-> <c- nn>fl</c-><c- p>:</c-><c- f>clientWeights</c->
-        <c- p>]</c->
-      <c- p>]</c->
-    <c- p>],</c->
-    <c- p>[</c-> <c- b>a</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>Endpoint</c-> <c- p>;</c->
-      <c- nn>aggr</c-><c- p>:</c-><c- f>path</c-> <c- s>"/evaluate"</c-> <c- p>;</c->
-      <c- nn>hydra</c-><c- p>:</c-><c- f>supportedOperation</c-> <c- p>[</c->
-        <c- b>a</c-> <c- nn>hydra</c-><c- p>:</c-><c- f>Operation</c-> <c- p>;</c->
-        <c- nn>hydra</c-><c- p>:</c-><c- f>method</c-> <c- s>"POST"</c-> <c- p>;</c->
-        <c- nn>aggr</c-><c- p>:</c-><c- f>updates</c-> <c- p>[</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>function</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluate</c-> <c- p>;</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>parameter</c-> <c- nn>fl</c-><c- p>:</c-><c- f>roundId</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>globalWeights</c->
-        <c- p>]</c-> <c- p>;</c->
-        <c- nn>aggr</c-><c- p>:</c-><c- f>executes</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluate</c->
-      <c- p>]</c->
-    <c- p>],</c->
-    <c- p>[</c-> <c- b>a</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>Endpoint</c-> <c- p>;</c->
-      <c- nn>aggr</c-><c- p>:</c-><c- f>path</c-> <c- s>"/evaluation-metrics"</c-> <c- p>;</c->
-      <c- nn>hydra</c-><c- p>:</c-><c- f>supportedOperation</c-> <c- p>[</c->
-        <c- b>a</c-> <c- nn>hydra</c-><c- p>:</c-><c- f>Operation</c-> <c- p>;</c->
-        <c- nn>hydra</c-><c- p>:</c-><c- f>method</c-> <c- s>"GET"</c-> <c- p>;</c->
-        <c- nn>aggr</c-><c- p>:</c-><c- f>returns</c-> <c- p>[</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>function</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluate</c-> <c- p>;</c->
-          <c- nn>aggr</c-><c- p>:</c-><c- f>output</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluationMetrics</c->
+          <c- nn>aggr</c-><c- p>:</c-><c- f>function</c-> <c- nn>text</c-><c- p>:</c-><c- f>uppercase</c-> <c- p>;</c->
+          <c- nn>aggr</c-><c- p>:</c-><c- f>output</c-> <c- nn>text</c-><c- p>:</c-><c- f>result</c->
         <c- p>]</c->
       <c- p>]</c->
     <c- p>]</c-> <c- p>.</c->
 
-<c- nn>fl</c-><c- p>:</c-><c- f>dataflow</c->
-  <c- b>a</c-> <c- nn>fnoc</c-><c- p>:</c-><c- f>Composition</c-> <c- p>;</c->
-  <c- nn>fnoc</c-><c- p>:</c-><c- f>composedOf</c->
-    <c- p>[</c-> <c- nn>fnoc</c-><c- p>:</c-><c- f>mapFrom</c-> <c- p>[</c->
-        <c- nn>fnoc</c-><c- p>:</c-><c- f>constituentFunction</c-> <c- nn>fl</c-><c- p>:</c-><c- f>prepareData</c-> <c- p>;</c->
-        <c- nn>fnoc</c-><c- p>:</c-><c- f>functionOutput</c-> <c- nn>fl</c-><c- p>:</c-><c- f>trainingSet</c->
-      <c- p>]</c-> <c- p>;</c->
-      <c- nn>fnoc</c-><c- p>:</c-><c- f>mapTo</c-> <c- p>[</c->
-        <c- nn>fnoc</c-><c- p>:</c-><c- f>constituentFunction</c-> <c- nn>fl</c-><c- p>:</c-><c- f>train</c-> <c- p>;</c->
-        <c- nn>fnoc</c-><c- p>:</c-><c- f>functionParameter</c-> <c- nn>fl</c-><c- p>:</c-><c- f>trainingData</c->
-      <c- p>]</c->
-    <c- p>],</c->
-    <c- p>[</c-> <c- nn>fnoc</c-><c- p>:</c-><c- f>mapFrom</c-> <c- p>[</c->
-        <c- nn>fnoc</c-><c- p>:</c-><c- f>constituentFunction</c-> <c- nn>fl</c-><c- p>:</c-><c- f>prepareData</c-> <c- p>;</c->
-        <c- nn>fnoc</c-><c- p>:</c-><c- f>functionOutput</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluationSet</c->
-      <c- p>]</c-> <c- p>;</c->
-      <c- nn>fnoc</c-><c- p>:</c-><c- f>mapTo</c-> <c- p>[</c->
-        <c- nn>fnoc</c-><c- p>:</c-><c- f>constituentFunction</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluate</c-> <c- p>;</c->
-        <c- nn>fnoc</c-><c- p>:</c-><c- f>functionParameter</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluationData</c->
-      <c- p>]</c->
-    <c- p>]</c-> <c- p>.</c->
-
-<c- nn>fl</c-><c- p>:</c-><c- f>prepareData</c->
+<c- nn>text</c-><c- p>:</c-><c- f>uppercase</c->
   <c- b>a</c-> <c- nn>fno</c-><c- p>:</c-><c- f>Function</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>expects</c-> <c- p>(</c-> <c- nn>fl</c-><c- p>:</c-><c- f>dataSources</c-> <c- p>)</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>returns</c-> <c- p>(</c-> <c- nn>fl</c-><c- p>:</c-><c- f>trainingSet</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluationSet</c-> <c- p>)</c-> <c- p>.</c->
+  <c- nn>fno</c-><c- p>:</c-><c- f>expects</c-> <c- p>(</c-> <c- nn>text</c-><c- p>:</c-><c- f>input</c-> <c- p>)</c-> <c- p>;</c->
+  <c- nn>fno</c-><c- p>:</c-><c- f>returns</c-> <c- p>(</c-> <c- nn>text</c-><c- p>:</c-><c- f>result</c-> <c- p>)</c-> <c- p>.</c->
 
-<c- nn>fl</c-><c- p>:</c-><c- f>train</c->
-  <c- b>a</c-> <c- nn>fno</c-><c- p>:</c-><c- f>Function</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>expects</c-> <c- p>(</c->
-    <c- nn>fl</c-><c- p>:</c-><c- f>trainingData</c-> <c- nn>fl</c-><c- p>:</c-><c- f>sessionId</c-> <c- nn>fl</c-><c- p>:</c-><c- f>clientId</c-> <c- nn>fl</c-><c- p>:</c-><c- f>roundId</c-> <c- nn>fl</c-><c- p>:</c-><c- f>globalWeights</c->
-  <c- p>)</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>returns</c-> <c- p>(</c-> <c- nn>fl</c-><c- p>:</c-><c- f>clientWeights</c-> <c- p>)</c-> <c- p>.</c->
-
-<c- nn>fl</c-><c- p>:</c-><c- f>evaluate</c->
-  <c- b>a</c-> <c- nn>fno</c-><c- p>:</c-><c- f>Function</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>expects</c-> <c- p>(</c->
-    <c- nn>fl</c-><c- p>:</c-><c- f>evaluationData</c-> <c- nn>fl</c-><c- p>:</c-><c- f>sessionId</c-> <c- nn>fl</c-><c- p>:</c-><c- f>clientId</c-> <c- nn>fl</c-><c- p>:</c-><c- f>roundId</c-> <c- nn>fl</c-><c- p>:</c-><c- f>globalWeights</c->
-  <c- p>)</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>returns</c-> <c- p>(</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluationMetrics</c-> <c- p>)</c-> <c- p>.</c->
-
-<c- nn>fl</c-><c- p>:</c-><c- f>dataSources</c->
+<c- nn>text</c-><c- p>:</c-><c- f>input</c->
   <c- b>a</c-> <c- nn>fno</c-><c- p>:</c-><c- f>Parameter</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>predicate</c-> <c- nn>fl</c-><c- p>:</c-><c- f>data-sources</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>type</c-> <c- nn>xsd</c-><c- p>:</c-><c- f>anyURI</c-> <c- p>;</c->
+  <c- nn>fno</c-><c- p>:</c-><c- f>predicate</c-> <c- nn>text</c-><c- p>:</c-><c- f>inputValue</c-> <c- p>;</c->
+  <c- nn>fno</c-><c- p>:</c-><c- f>type</c-> <c- nn>xsd</c-><c- p>:</c-><c- f>string</c-> <c- p>;</c->
   <c- nn>fno</c-><c- p>:</c-><c- f>required</c-> <c- l>true</c-> <c- p>.</c->
 
-<c- nn>fl</c-><c- p>:</c-><c- f>trainingData</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluationData</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>sessionId</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>clientId</c-><c- p>,</c->
-  <c- nn>fl</c-><c- p>:</c-><c- f>roundId</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>globalWeights</c-> <c- b>a</c-> <c- nn>fno</c-><c- p>:</c-><c- f>Parameter</c-> <c- p>.</c->
-
-<c- nn>fl</c-><c- p>:</c-><c- f>trainingSet</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluationSet</c-><c- p>,</c-> <c- nn>fl</c-><c- p>:</c-><c- f>clientWeights</c-><c- p>,</c->
-  <c- nn>fl</c-><c- p>:</c-><c- f>evaluationMetrics</c-> <c- b>a</c-> <c- nn>fno</c-><c- p>:</c-><c- f>Output</c-> <c- p>.</c->
-
-<c- nn>deploy</c-><c- p>:</c-><c- f>FederatedLearningClient</c->
-  <c- b>a</c-> <c- nn>fno</c-><c- p>:</c-><c- f>Function</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>expects</c-> <c- p>(</c-> <c- nn>fl</c-><c- p>:</c-><c- f>dataSources</c-> <c- p>)</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>returns</c-> <c- p>(</c-> <c- nn>deploy</c-><c- p>:</c-><c- f>FederatedLearningClientOutput</c-> <c- p>)</c-> <c- p>.</c->
-
-<c- nn>deploy</c-><c- p>:</c-><c- f>FederatedLearningClientOutput</c->
+<c- nn>text</c-><c- p>:</c-><c- f>result</c->
   <c- b>a</c-> <c- nn>fno</c-><c- p>:</c-><c- f>Output</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>type</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>Service</c-> <c- p>;</c->
-  <c- nn>fno</c-><c- p>:</c-><c- f>predicate</c-> <c- nn>fl</c-><c- p>:</c-><c- f>service</c-> <c- p>;</c->
-  <c- nn>dct</c-><c- p>:</c-><c- f>conformsTo</c-> <c- g>&lt;https://example.org/profiles/federated-learning-client></c-> <c- p>.</c->
+  <c- nn>fno</c-><c- p>:</c-><c- f>predicate</c-> <c- nn>text</c-><c- p>:</c-><c- f>resultValue</c-> <c- p>;</c->
+  <c- nn>fno</c-><c- p>:</c-><c- f>type</c-> <c- nn>xsd</c-><c- p>:</c-><c- f>string</c-> <c- p>.</c->
 </pre>
    </div>
-   <div class="example" id="example-330c270e">
-    <a class="self-link" href="#example-330c270e"></a>
-The corresponding service describes every function output as a dataset. Only
-outputs exposed by an endpoint require a distribution.
+   <div class="example" id="example-707be486">
+    <a class="self-link" href="#example-707be486"></a>
+The corresponding service links the function output to a dataset. The
+dataset’s download URL matches the <code>/result</code> endpoint declared by the profile.
 
 
 <pre class="highlight language-turtle"><c- k>@prefix</c-> <c- nn>aggr:</c-> <c- g>&lt;https://w3id.org/aggregator#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>dcat:</c-> <c- g>&lt;http://www.w3.org/ns/dcat#></c-> <c- p>.</c->
 <c- k>@prefix</c-> <c- nn>dct:</c-> <c- g>&lt;http://purl.org/dc/terms/></c-> <c- p>.</c->
-<c- k>@prefix</c-> <c- nn>fl:</c-> <c- g>&lt;https://example.org/profiles/federated-learning-client#></c-> <c- p>.</c->
-<c- k>@prefix</c-> <c- nn>deploy:</c-> <c- g>&lt;https://aggregator.example.org/deployments#></c-> <c- p>.</c->
-<c- k>@prefix</c-> <c- nn>svc:</c-> <c- g>&lt;https://aggregator.example.org/agg1/services/fl-client#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>text:</c-> <c- g>&lt;https://example.org/profiles/uppercase#></c-> <c- p>.</c->
+<c- k>@prefix</c-> <c- nn>svc:</c-> <c- g>&lt;https://aggregator.example.org/agg1/services/uppercase#></c-> <c- p>.</c->
 
-<c- g>&lt;https://aggregator.example.org/agg1/services/fl-client></c->
+<c- g>&lt;https://aggregator.example.org/agg1/services/uppercase></c->
   <c- b>a</c-> <c- nn>aggr</c-><c- p>:</c-><c- f>Service</c-><c- p>,</c-> <c- nn>dcat</c-><c- p>:</c-><c- f>DataService</c-> <c- p>;</c->
-  <c- nn>aggr</c-><c- p>:</c-><c- f>deploymentFunction</c-> <c- nn>deploy</c-><c- p>:</c-><c- f>FederatedLearningClient</c-> <c- p>;</c->
-  <c- nn>dct</c-><c- p>:</c-><c- f>conformsTo</c-> <c- g>&lt;https://example.org/profiles/federated-learning-client></c-> <c- p>;</c->
-  <c- nn>dcat</c-><c- p>:</c-><c- f>servesDataset</c-> <c- nn>svc</c-><c- p>:</c-><c- f>training-set</c-><c- p>,</c->
-    <c- nn>svc</c-><c- p>:</c-><c- f>evaluation-set</c-><c- p>,</c->
-    <c- nn>svc</c-><c- p>:</c-><c- f>client-weights</c-><c- p>,</c->
-    <c- nn>svc</c-><c- p>:</c-><c- f>evaluation-metrics</c-> <c- p>.</c->
+  <c- nn>dct</c-><c- p>:</c-><c- f>conformsTo</c-> <c- g>&lt;https://example.org/profiles/uppercase></c-> <c- p>;</c->
+  <c- nn>dcat</c-><c- p>:</c-><c- f>servesDataset</c-> <c- nn>svc</c-><c- p>:</c-><c- f>result</c-> <c- p>.</c->
 
-<c- nn>svc</c-><c- p>:</c-><c- f>training-set</c->
+<c- nn>svc</c-><c- p>:</c-><c- f>result</c->
   <c- b>a</c-> <c- nn>dcat</c-><c- p>:</c-><c- f>Dataset</c-> <c- p>;</c->
-  <c- nn>aggr</c-><c- p>:</c-><c- f>forOutput</c-> <c- nn>fl</c-><c- p>:</c-><c- f>trainingSet</c-> <c- p>.</c->
-
-<c- nn>svc</c-><c- p>:</c-><c- f>evaluation-set</c->
-  <c- b>a</c-> <c- nn>dcat</c-><c- p>:</c-><c- f>Dataset</c-> <c- p>;</c->
-  <c- nn>aggr</c-><c- p>:</c-><c- f>forOutput</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluationSet</c-> <c- p>.</c->
-
-<c- nn>svc</c-><c- p>:</c-><c- f>client-weights</c->
-  <c- b>a</c-> <c- nn>dcat</c-><c- p>:</c-><c- f>Dataset</c-> <c- p>;</c->
-  <c- nn>aggr</c-><c- p>:</c-><c- f>forOutput</c-> <c- nn>fl</c-><c- p>:</c-><c- f>clientWeights</c-> <c- p>;</c->
+  <c- nn>aggr</c-><c- p>:</c-><c- f>forOutput</c-> <c- nn>text</c-><c- p>:</c-><c- f>result</c-> <c- p>;</c->
   <c- nn>dcat</c-><c- p>:</c-><c- f>distribution</c-> <c- p>[</c->
     <c- b>a</c-> <c- nn>dcat</c-><c- p>:</c-><c- f>Distribution</c-> <c- p>;</c->
-    <c- nn>dcat</c-><c- p>:</c-><c- f>downloadURL</c-> <c- g>&lt;https://aggregator.example.org/agg1/services/fl-client/weights></c->
-  <c- p>]</c-> <c- p>.</c->
-
-<c- nn>svc</c-><c- p>:</c-><c- f>evaluation-metrics</c->
-  <c- b>a</c-> <c- nn>dcat</c-><c- p>:</c-><c- f>Dataset</c-> <c- p>;</c->
-  <c- nn>aggr</c-><c- p>:</c-><c- f>forOutput</c-> <c- nn>fl</c-><c- p>:</c-><c- f>evaluationMetrics</c-> <c- p>;</c->
-  <c- nn>dcat</c-><c- p>:</c-><c- f>distribution</c-> <c- p>[</c->
-    <c- b>a</c-> <c- nn>dcat</c-><c- p>:</c-><c- f>Distribution</c-> <c- p>;</c->
-    <c- nn>dcat</c-><c- p>:</c-><c- f>accessURL</c-> <c- g>&lt;https://aggregator.example.org/agg1/services/fl-client/evaluation-metrics></c->
+    <c- nn>dcat</c-><c- p>:</c-><c- f>downloadURL</c-> <c- g>&lt;https://aggregator.example.org/agg1/services/uppercase/result></c->
   <c- p>]</c-> <c- p>.</c->
 </pre>
    </div>
@@ -4943,15 +4825,15 @@ Identifier for the UMA <code>claim_type</code> used to request or provide upstre
   <h3 class="heading no-num no-ref settled" id="informative"><span class="content">Non-Normative References</span><a class="self-link" href="#informative"></a></h3>
   <dl>
    <dt id="biblio-rfc3339">[RFC3339]
-   <dd>G. Klyne; C. Newman. <a href="https://www.rfc-editor.org/info/rfc3339/"><cite>Date and Time on the Internet: Timestamps</cite></a>. July 2002. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc3339/">https://www.rfc-editor.org/info/rfc3339/</a>
+   <dd>G. Klyne; C. Newman. <a href="https://www.rfc-editor.org/rfc/rfc3339"><cite>Date and Time on the Internet: Timestamps</cite></a>. July 2002. Proposed Standard. URL: <a href="https://www.rfc-editor.org/rfc/rfc3339">https://www.rfc-editor.org/rfc/rfc3339</a>
    <dt id="biblio-rfc6749">[RFC6749]
-   <dd>D. Hardt, Ed.. <a href="https://www.rfc-editor.org/info/rfc6749/"><cite>The OAuth 2.0 Authorization Framework</cite></a>. October 2012. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc6749/">https://www.rfc-editor.org/info/rfc6749/</a>
+   <dd>D. Hardt, Ed.. <a href="https://www.rfc-editor.org/rfc/rfc6749"><cite>The OAuth 2.0 Authorization Framework</cite></a>. October 2012. Proposed Standard. URL: <a href="https://www.rfc-editor.org/rfc/rfc6749">https://www.rfc-editor.org/rfc/rfc6749</a>
    <dt id="biblio-rfc6750">[RFC6750]
-   <dd>M. Jones; D. Hardt. <a href="https://www.rfc-editor.org/info/rfc6750/"><cite>The OAuth 2.0 Authorization Framework: Bearer Token Usage</cite></a>. October 2012. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc6750/">https://www.rfc-editor.org/info/rfc6750/</a>
+   <dd>M. Jones; D. Hardt. <a href="https://www.rfc-editor.org/rfc/rfc6750"><cite>The OAuth 2.0 Authorization Framework: Bearer Token Usage</cite></a>. October 2012. Proposed Standard. URL: <a href="https://www.rfc-editor.org/rfc/rfc6750">https://www.rfc-editor.org/rfc/rfc6750</a>
    <dt id="biblio-rfc7636">[RFC7636]
-   <dd>N. Sakimura, Ed.; J. Bradley; N. Agarwal. <a href="https://www.rfc-editor.org/info/rfc7636/"><cite>Proof Key for Code Exchange by OAuth Public Clients</cite></a>. September 2015. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc7636/">https://www.rfc-editor.org/info/rfc7636/</a>
+   <dd>N. Sakimura, Ed.; J. Bradley; N. Agarwal. <a href="https://www.rfc-editor.org/rfc/rfc7636"><cite>Proof Key for Code Exchange by OAuth Public Clients</cite></a>. September 2015. Proposed Standard. URL: <a href="https://www.rfc-editor.org/rfc/rfc7636">https://www.rfc-editor.org/rfc/rfc7636</a>
    <dt id="biblio-rfc8628">[RFC8628]
-   <dd>W. Denniss; et al. <a href="https://www.rfc-editor.org/info/rfc8628/"><cite>OAuth 2.0 Device Authorization Grant</cite></a>. August 2019. Proposed Standard. URL: <a href="https://www.rfc-editor.org/info/rfc8628/">https://www.rfc-editor.org/info/rfc8628/</a>
+   <dd>W. Denniss; et al. <a href="https://www.rfc-editor.org/rfc/rfc8628"><cite>OAuth 2.0 Device Authorization Grant</cite></a>. August 2019. Proposed Standard. URL: <a href="https://www.rfc-editor.org/rfc/rfc8628">https://www.rfc-editor.org/rfc/rfc8628</a>
    <dt id="biblio-rfc9110">[RFC9110]
    <dd>R. Fielding, Ed.; M. Nottingham, Ed.; J. Reschke, Ed.. <a href="https://httpwg.org/specs/rfc9110.html"><cite>HTTP Semantics</cite></a>. June 2022. Internet Standard. URL: <a href="https://httpwg.org/specs/rfc9110.html">https://httpwg.org/specs/rfc9110.html</a>
   </dl>
