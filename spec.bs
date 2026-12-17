@@ -102,4 +102,6 @@ spec: HTML; urlPrefix: https://html.spec.whatwg.org/multipage/#
 
 <pre class="include" path="sections/09-aggregator-service-management.bs"></pre>
 
+<pre class="include" path="sections/10-advanced-features.bs"></pre>
+
 <pre class="include" path="sections/11-vocabulary.bs"></pre>

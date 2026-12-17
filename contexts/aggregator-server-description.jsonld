@@ -31,6 +31,10 @@
     "service_catalog": {
       "@id": "aggr:serviceCatalog",
       "@type": "@id"
+    },
+    "profile_catalog": {
+      "@id": "aggr:profileCatalog",
+      "@type": "@id"
     }
   }
 }

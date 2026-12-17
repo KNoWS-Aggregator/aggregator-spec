@@ -28,6 +28,10 @@
       "@id": "aggr:serviceCatalog",
       "@type": "@id"
     },
+    "profile_catalog": {
+      "@id": "aggr:profileCatalog",
+      "@type": "@id"
+    },
     "service_collection_endpoint": {
       "@id": "aggr:serviceCollectionEndpoint",
       "@type": "@id"

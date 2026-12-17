@@ -42,13 +42,11 @@ The output:
   - **MUST** be an `fno:Output`.
   - **MUST** have `aggr:Service` as its `fno:type`.
   - **MUST** use `fno:predicate` to specify the output predicate.
-  - **MAY** use `dct:conformsTo` to further describe the kind of service produced by the deployment function. This
-    specification does not prescribe the referenced description or profile.
+  - **MAY** use `dct:conformsTo` to identify additional conformance requirements for the produced service.
 
-<div class="note">
-The use of `dct:conformsTo` to describe the profile of a Service is under active development and may be
-formalized in a separate specification in the future.
-</div>
+When the [[#profiles]] advanced feature is supported, an Aggregator Service
+Profile is one possible `dct:conformsTo` target for a deployment function output
+or a running service.
 
 Additional FnO metadata **MAY** be linked to a deployment function, such as an `fno:Implementation` using an
 `fno:Mapping`, or the algorithm it implements using `fno:Algorithm` as specified by [[!FNO]].
@@ -84,8 +82,7 @@ Additional FnO metadata **MAY** be linked to a deployment function, such as an `
 <ServiceOutput>
   a               fno:Output ;
   fno:type        aggr:Service ;
-  fno:predicate   <service> ;
-  dct:conformsTo  <https://example.org/profiles/sparql-query-service> .
+  fno:predicate   <service> .
 ```
 </div>
 
@@ -132,7 +129,7 @@ Furthermore, the service:
   - **MUST** link using `aggr:deploymentFunction` to the `fno:Function` used to deploy it.
   - **MUST** link using `dcat:servesDataset` to one or more datasets described as `dcat:Dataset` resources.
   - **SHOULD** declare operational metadata such as status and creation time.
-  - **SHOULD** indicate it adheres to the aggregator protocol using `dct:conformsTo`.
+  - **SHOULD** use `dct:conformsTo` to identify specifications to which it conforms.
 
 Each corresponding dataset:
   - **MUST** be described as a `dcat:Dataset`.
@@ -171,11 +168,11 @@ or describe the service API using the Hydra Core Ontology ([[!Hydra]]).
     aggr:status "running" ;
     aggr:createdAt "2024-01-01T12:00:00Z"^^xsd:dateTime ;
     aggr:deploymentFunction server-deploy:QueryViewDeployment ;
-    dct:conformsTo <https://w3id.org/aggregator#> ;
     dcat:servesDataset <#dataset> .
 
 <#dataset>
     a dcat:Dataset ;
+    dct:accrualPeriodicity <http://purl.org/cld/freq/continuous> ;
     dcat:distribution <#distribution-xml> ,
      <#distribution-json> .
 
